@@ -501,10 +501,12 @@ export default function HomePage() {
       </Section>
 
       {/* Featured posts with distinct informational intent. Commercial service
-          pages already receive prominent links from the Las Vegas cards above. */}
+          pages already receive prominent links from the Las Vegas cards above.
+          The convention slot is hard-coded to the next show (CES 2027, Jan 6-9,
+          2027). After Jan 9, rotate it to World of Concrete / SHOT Show. */}
       <RelatedReading
         slugs={[
-          "where-to-work-during-black-hat-def-con-las-vegas",
+          "where-to-work-during-ces-las-vegas",
           "day-pass-vs-coworking-membership",
           "private-office-vs-coworking-space",
         ]}

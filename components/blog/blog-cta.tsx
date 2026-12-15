@@ -38,6 +38,8 @@ type CtaTopic =
   | "meeting"
   | "convention"
   | "convention-meeting"
+  | "day-pass"
+  | "gbp-verification"
   | "private"
   | "coworking"
   | "general";
@@ -52,7 +54,11 @@ const TOPIC_CTAS: Record<CtaTopic, BlogCtaConfig> = {
       href: "/las-vegas-virtual-office",
       event: "blog_cta_virtual_office",
     },
-    secondary: { label: "Ask a question", href: "/contact?interest=virtual-office" },
+    secondary: {
+      label: "Ask a question",
+      href: "/contact?interest=virtual-office",
+      event: "blog_cta_virtual_office_question",
+    },
   },
   event: {
     heading: "Host your event at Muze Office",
@@ -63,7 +69,11 @@ const TOPIC_CTAS: Record<CtaTopic, BlogCtaConfig> = {
       href: "/las-vegas-event-space",
       event: "blog_cta_event_space",
     },
-    secondary: { label: "Ask about your event", href: "/contact?interest=event-space" },
+    secondary: {
+      label: "Ask about your event",
+      href: "/contact?interest=event-space",
+      event: "blog_cta_event_space_question",
+    },
   },
   meeting: {
     heading: "Book a Las Vegas meeting room",
@@ -74,7 +84,11 @@ const TOPIC_CTAS: Record<CtaTopic, BlogCtaConfig> = {
       href: "/las-vegas-meeting-rooms",
       event: "blog_cta_meeting_rooms",
     },
-    secondary: { label: "Check availability", href: "/contact?interest=meeting-rooms" },
+    secondary: {
+      label: "Check availability",
+      href: "/las-vegas-meeting-rooms#book-online",
+      event: "blog_cta_meeting_rooms_availability",
+    },
   },
   // Convention-week readers need a desk or a room fast, not a membership.
   // Day passes and meeting rooms are bought and activated in the Muze Office app.
@@ -84,10 +98,14 @@ const TOPIC_CTAS: Record<CtaTopic, BlogCtaConfig> = {
       "A $25 Day Pass gets you same-day coworking access, bought and activated in the Muze Office app. Need a room for a call or client? Meeting rooms start at $39/hr.",
     primary: {
       label: "Get a $25 Day Pass",
-      href: "/las-vegas-day-pass",
+      href: "/las-vegas-day-pass#book-online",
       event: "blog_cta_convention_day_pass",
     },
-    secondary: { label: "See meeting rooms from $39/hr", href: "/las-vegas-meeting-rooms" },
+    secondary: {
+      label: "See meeting rooms from $39/hr",
+      href: "/las-vegas-meeting-rooms#book-online",
+      event: "blog_cta_convention_meeting_rooms_secondary",
+    },
   },
   "convention-meeting": {
     heading: "A private room for your convention meetings",
@@ -95,10 +113,49 @@ const TOPIC_CTAS: Record<CtaTopic, BlogCtaConfig> = {
       "Meeting rooms from $39/hr, booked in the Muze Office app, with video conferencing and free parking. Just need a desk between meetings? A $25 Day Pass covers it.",
     primary: {
       label: "See meeting rooms from $39/hr",
-      href: "/las-vegas-meeting-rooms",
+      href: "/las-vegas-meeting-rooms#book-online",
       event: "blog_cta_convention_meeting_rooms",
     },
-    secondary: { label: "Get a $25 Day Pass", href: "/las-vegas-day-pass" },
+    secondary: {
+      label: "Get a $25 Day Pass",
+      href: "/las-vegas-day-pass#book-online",
+      event: "blog_cta_convention_meeting_day_pass",
+    },
+  },
+  // Day-pass readers (including airport-area searches) want a same-day desk.
+  // Day passes and meeting rooms are bought and activated in the Muze Office app.
+  "day-pass": {
+    heading: "Get a day pass at Muze Office Las Vegas",
+    subtitle:
+      "A $25 Day Pass gets you a coworking desk for 8 hours from check-in, bought online in the Muze Office app, even the same day. Need a private room instead? Meeting rooms start at $39/hr.",
+    primary: {
+      label: "Get a $25 Day Pass",
+      href: "/las-vegas-day-pass#book-online",
+      event: "blog_cta_day_pass",
+    },
+    secondary: {
+      label: "See meeting rooms from $39/hr",
+      href: "/las-vegas-meeting-rooms#book-online",
+      event: "blog_cta_day_pass_meeting_rooms",
+    },
+  },
+  // For tenants asking whether a Google Business Profile can be verified at a
+  // coworking space: the honest next step is a real office or membership, not a
+  // day pass or mail-only plan. Makes no signage or verification promises.
+  "gbp-verification": {
+    heading: "Compare spaces where your business can operate",
+    subtitle:
+      "If your business will genuinely work from Las Vegas, compare private offices (1–10 people, 24/7 access, month-to-month) with coworking memberships before you set up your profile.",
+    primary: {
+      label: "See private offices",
+      href: "/las-vegas-private-office",
+      event: "blog_cta_gbp_private_office",
+    },
+    secondary: {
+      label: "Compare coworking memberships",
+      href: "/las-vegas-coworking",
+      event: "blog_cta_gbp_coworking",
+    },
   },
   private: {
     heading: "Get a private office in Las Vegas",
@@ -109,7 +166,7 @@ const TOPIC_CTAS: Record<CtaTopic, BlogCtaConfig> = {
       href: "/las-vegas-private-office",
       event: "blog_cta_private_office",
     },
-    secondary: { label: "Book a tour", href: TOUR_URL },
+    secondary: { label: "Book a tour", href: TOUR_URL, event: "blog_cta_private_office_tour" },
   },
   coworking: {
     heading: "Work from Muze Office Las Vegas",
@@ -120,7 +177,7 @@ const TOPIC_CTAS: Record<CtaTopic, BlogCtaConfig> = {
       href: "/las-vegas-coworking",
       event: "blog_cta_coworking",
     },
-    secondary: { label: "Book a tour", href: TOUR_URL },
+    secondary: { label: "Book a tour", href: TOUR_URL, event: "blog_cta_coworking_tour" },
   },
   general: {
     heading: "Find your space at Muze Office Las Vegas",
@@ -131,7 +188,7 @@ const TOPIC_CTAS: Record<CtaTopic, BlogCtaConfig> = {
       href: "/workspace-memberships",
       event: "blog_cta_general",
     },
-    secondary: { label: "Book a tour", href: TOUR_URL },
+    secondary: { label: "Book a tour", href: TOUR_URL, event: "blog_cta_general_tour" },
   },
 };
 
@@ -150,7 +207,7 @@ const CTA_TOPIC_BY_BLOG_TOPIC: Record<BlogTopic, CtaTopic> = {
   "virtual-office": "vo",
   "meeting-rooms": "meeting",
   coworking: "coworking",
-  "day-pass": "coworking",
+  "day-pass": "day-pass",
   "private-office": "private",
   "event-space": "event",
   conventions: "convention",
@@ -165,6 +222,11 @@ const CTA_TOPIC_BY_BLOG_TOPIC: Record<BlogTopic, CtaTopic> = {
  */
 export function getBlogCtaConfig(categories: string[], slug = ""): BlogCtaConfig {
   if (isHoustonBlog(slug, categories)) return HOUSTON_CTA;
+
+  if (slug === "google-business-profile-verification-coworking-space") {
+    return TOPIC_CTAS["gbp-verification"];
+  }
+  if (slug === "coworking-near-las-vegas-airport") return TOPIC_CTAS["day-pass"];
 
   const topic = classifyBlogTopic(slug, categories);
   if (topic === "conventions" && slug === "client-meetings-during-las-vegas-convention") {

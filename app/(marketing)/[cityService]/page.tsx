@@ -161,8 +161,24 @@ export default async function CityServicePage({ params }: PageProps) {
     location.slug === "las-vegas" &&
     (service.id === "meeting-rooms" || service.id === "day-pass");
   const isDayPass = service.id === "day-pass";
+  const isLasVegas = location.slug === "las-vegas";
+  // On Las Vegas pages without their own embed, send day-pass and hourly
+  // tiers to the pages that do have self-serve booking.
+  const DAY_PASS_BOOKING_HREF = "/las-vegas-day-pass#book-online";
+  const MEETING_ROOM_BOOKING_HREF = "/las-vegas-meeting-rooms#book-online";
+  const isHeroDayPassPage =
+    isLasVegas &&
+    (service.id === "airport-coworking" ||
+      service.id === "convention-coworking");
+  const pricedTiers = service.tiers.flatMap((t) =>
+    t.price !== null ? [t.price] : [],
+  );
+  const virtualOfficeFromPrice =
+    pricedTiers.length > 0 ? Math.min(...pricedTiers) : null;
+  const isCoworkingOverview = isLasVegas && service.id === "coworking";
   // Virtual-office shoppers want the address, not a tour of an empty desk.
-  // Route them to /contact so the lead arrives via the contact form.
+  // Hero primary jumps to the on-page plans (from the lowest tier price);
+  // the contact form is the outline secondary "Ask a question first".
   const isVirtualOffice = service.id === "virtual-office";
   const isEventSpace = service.id === "event-space";
   // Contact links carry ?interest=… so the form arrives preselected and the
@@ -183,20 +199,26 @@ export default async function CityServicePage({ params }: PageProps) {
     ? contactHref
     : hasOnlineBooking
       ? "#book-online"
-      : isVirtualOffice
-        ? contactHref
-        : isEventSpace
-          ? contactHref
-          : booking.tourUrl;
+      : isHeroDayPassPage
+        ? DAY_PASS_BOOKING_HREF
+        : isVirtualOffice
+          ? "#pricing"
+          : isEventSpace
+            ? contactHref
+            : booking.tourUrl;
   const primaryCtaLabel = isComingSoon
     ? "Join Waitlist"
     : hasOnlineBooking
       ? "Book Online"
-      : isVirtualOffice
-        ? `Get My ${location.name} Address`
-        : isEventSpace
-          ? "Check Date & Availability"
-          : "Book a Tour";
+      : isHeroDayPassPage
+        ? "Get a $25 Day Pass"
+        : isVirtualOffice
+          ? virtualOfficeFromPrice !== null
+            ? `Choose a plan — from $${virtualOfficeFromPrice}/mo`
+            : "Choose a plan"
+          : isEventSpace
+            ? "Check Date & Availability"
+            : "Book a Tour";
   const pageSections = [
     { href: "#pricing", label: "Pricing", show: true },
     { href: "#book-online", label: "Book online", show: hasOnlineBooking },
@@ -300,17 +322,43 @@ export default async function CityServicePage({ params }: PageProps) {
               {primaryCtaLabel}
             </Link>
             {!isComingSoon && isVirtualOffice && (
-              <a
-                href={booking.signupUrl}
-                data-cta="signup_online"
+              <Link
+                href={contactHref}
+                data-cta="contact_us"
                 data-cta-location={`city_service_${cityService}_hero`}
                 className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "rounded-lg bg-white text-[#1A1A1A] hover:bg-gray-200"
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "rounded-lg border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white"
                 )}
               >
-                Sign Up Online
-              </a>
+                Ask a question first
+              </Link>
+            )}
+            {isHeroDayPassPage && (
+              <Link
+                href={MEETING_ROOM_BOOKING_HREF}
+                data-cta="book_meeting_room"
+                data-cta-location={`city_service_${cityService}_hero`}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "rounded-lg border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                )}
+              >
+                Meeting rooms from $39/hr
+              </Link>
+            )}
+            {isCoworkingOverview && (
+              <Link
+                href={DAY_PASS_BOOKING_HREF}
+                data-cta="book_day_pass"
+                data-cta-location={`city_service_${cityService}_hero`}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "rounded-lg border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                )}
+              >
+                Try a $25 Day Pass
+              </Link>
             )}
             {!isComingSoon && location.phone !== "TBD" && (
               <a
@@ -393,6 +441,10 @@ export default async function CityServicePage({ params }: PageProps) {
                         ? "Check Date & Availability"
                       : hasOnlineBooking
                         ? "Book Online"
+                      : isLasVegas && tier.name === "Day Pass"
+                        ? "Book Day Pass"
+                      : isLasVegas && tier.priceUnit === "hour"
+                        ? "Book a Room"
                       : "Sign Up Online"
                     : "Contact Us"
                 }
@@ -401,6 +453,10 @@ export default async function CityServicePage({ params }: PageProps) {
                     ? contactHref
                     : hasOnlineBooking
                     ? "#book-online"
+                    : !isComingSoon && isLasVegas && tier.price !== null && tier.name === "Day Pass"
+                      ? DAY_PASS_BOOKING_HREF
+                    : !isComingSoon && isLasVegas && tier.price !== null && tier.priceUnit === "hour"
+                      ? MEETING_ROOM_BOOKING_HREF
                     : !isComingSoon && tier.price !== null
                       ? booking.signupUrl
                       : contactHref
@@ -410,6 +466,10 @@ export default async function CityServicePage({ params }: PageProps) {
                     ? "event_space_inquiry"
                     : hasOnlineBooking
                     ? "book_online"
+                    : !isComingSoon && isLasVegas && tier.price !== null && tier.name === "Day Pass"
+                      ? "book_day_pass"
+                    : !isComingSoon && isLasVegas && tier.price !== null && tier.priceUnit === "hour"
+                      ? "book_meeting_room"
                     : !isComingSoon && tier.price !== null
                       ? "signup_online"
                       : "contact_us"

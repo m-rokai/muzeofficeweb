@@ -27,6 +27,16 @@ const CTA_BY_PATH: Record<
     label: "Book Day Pass",
     trackingName: "book_online",
   },
+  "/las-vegas-airport-coworking": {
+    href: "/las-vegas-day-pass#book-online",
+    label: "Book Day Pass",
+    trackingName: "book_day_pass",
+  },
+  "/las-vegas-convention-coworking": {
+    href: "/las-vegas-day-pass#book-online",
+    label: "Book Day Pass",
+    trackingName: "book_day_pass",
+  },
   "/las-vegas-meeting-rooms": {
     href: "#book-online",
     label: "Check Rooms",

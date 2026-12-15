@@ -567,7 +567,6 @@ export const services: Service[] = [
           "Better value than daily",
           "In town for the full convention",
         ],
-        highlighted: true,
       },
       {
         name: "Meeting Room",
