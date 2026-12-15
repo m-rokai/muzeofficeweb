@@ -81,7 +81,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
     h1: "Virtual Office in Las Vegas — Real Address from $39/mo",
     heroSubtitle:
       "Muze Office provides a Las Vegas virtual office with a real commercial business address at 6860 Bermuda Rd, Suite 200, Las Vegas, NV 89119, in a staffed suite, not a PO Box. Plans run from $39 a month for mail holding to $249 a month with mail forwarding, month-to-month with a one-time $25 setup fee. Use it for business mail, contracts, and filings that accept a commercial mail-receiving address.",
-    metaTitle: "Las Vegas Virtual Office — Address $39/mo",
+    metaTitle: "Las Vegas & Nevada Virtual Office — $39/mo",
     metaDescription:
       "Virtual office in Las Vegas with a real business address at 6860 Bermuda Rd — not a PO box. From $39/mo, mail forwarding, month-to-month.",
     heroImage: "/images/hero/virtual-office.jpg",
@@ -101,7 +101,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
         {
           persona: "Out-of-state LLC founders establishing a Nevada presence",
           scenario:
-            "You're a California, Oregon, or New York founder filing an LLC in Nevada to take advantage of the tax structure, and you need a real Nevada street address the Secretary of State will accept — not a P.O. Box, not a UPS Store counter.",
+            "You're a California, Oregon, or New York founder filing an LLC in Nevada to take advantage of the tax structure, and you need a real Nevada street address (not a P.O. Box or a UPS Store counter) that your filing agency will accept; confirm its rules first.",
           fit: [
             "6860 Bermuda Rd, Suite 200 is a real commercial building with physical tenants and suite-level mail delivery",
             "Mail Holding at $39/month covers the LLC-only use case without paying for services you won't use",
@@ -249,7 +249,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
           scenario:
             "You've been working from home since 2020, productivity is slipping, and the Starbucks on Paradise Rd is loud by 10am with WiFi that dies the moment your 2pm Zoom call starts.",
           fit: [
-            "$25 day pass — buy and activate online the same day, then work until midnight with no membership or commitment",
+            "$25 day pass — buy it online, even the same day; it lasts 8 hours from check-in, with no membership or commitment",
             "Real desks and chairs built for full-day work sessions, not lounge seating",
             "Fast WiFi designed for video calls — not cafe-tier bandwidth that breaks during a presentation",
             "Phone booths for private calls without gate announcements or other patrons in the background",
@@ -300,7 +300,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
       comparison: {
         heading: "Coworking vs. coffee shops, home office, and hotel business centers",
         paragraphs: [
-          "A coffee shop can work for a short visit. For a full workday, Muze Office offers desks, WiFi, coffee, phone booths, printing, and free parking in one place. A Day Pass costs $25 and lasts until midnight on the day you activate it.",
+          "A coffee shop can work for a short visit. For a full workday, Muze Office offers desks, WiFi, coffee, phone booths, printing, and free parking in one place. A Day Pass costs $25 and lasts 8 hours from check-in.",
           "Working from home is convenient, but a separate workspace can help when you need room for calls or a change of setting. Choose a Day Pass for occasional visits or a monthly plan if you expect to come in regularly.",
           "If you're visiting Las Vegas, Muze Office is south of the airport and away from the Strip. You can reserve a desk for the day or book a meeting room separately for a client conversation or team session.",
         ],
@@ -308,9 +308,9 @@ export const cityServiceData: Record<string, CityServiceData> = {
       howToGetStarted: {
         heading: "How to get started with coworking in Las Vegas",
         paragraphs: [
-          "If you're not sure whether coworking is right for you, start with a $25 day pass. The Las Vegas space is open 24/7, so you can buy and activate your pass online the same day and work until midnight. Day passes include a quiet coworking area, gigabit fiber WiFi, bottled water, coffee, ergonomic Herman Miller chairs, height-adjustable desks, free parking, phone booths, and printing. Bring your laptop; monitors are not provided.",
+          "If you're not sure whether coworking is right for you, start with a $25 day pass. The Las Vegas space is open 24/7, so you can buy your pass online, even the same day; it lasts 8 hours from check-in. Day passes include a quiet coworking area, gigabit fiber WiFi, bottled water, coffee, ergonomic Herman Miller chairs, height-adjustable desks, free parking, phone booths, and printing. Bring your laptop; monitors are not provided.",
           "Once you've used us for a week or two and know you want to be here most days, the Hot Desk membership ($129/month) is the natural next step. Hot Desk members can use any available desk in the shared workspace, with 24/7 mobile access plus meeting room credits, mail handling, and full access to community events. If you want your own reserved spot that you can leave your monitor and keyboard setup on, upgrade to Dedicated Desk ($229/month) for a permanent desk and personal storage.",
-          "Each coworking tier has its own detail page: the Day Pass ($25/day, activated online the same day and valid until midnight) at /las-vegas-day-pass, the Hot Desk ($129/month, ongoing 24/7 mobile access) at /las-vegas-hot-desk, and the Dedicated Desk ($229/month, reserved desk and personal storage) at /las-vegas-dedicated-desk. Everything is month-to-month. Day Passes have no setup fee; monthly memberships have a one-time $25 setup fee, no annual contract, and no cancellation fee when you give the required 30 days' notice. Book a free tour if you want to see the space first, or activate a same-day day pass online and bring your laptop.",
+          "Each coworking tier has its own detail page: the Day Pass ($25/day, bought online even the same day and good for 8 hours from check-in) at /las-vegas-day-pass, the Hot Desk ($129/month, ongoing 24/7 mobile access) at /las-vegas-hot-desk, and the Dedicated Desk ($229/month, reserved desk and personal storage) at /las-vegas-dedicated-desk. Everything is month-to-month. Day Passes have no setup fee; monthly memberships have a one-time $25 setup fee, no annual contract, and no cancellation fee when you give the required 30 days' notice. Book a free tour if you want to see the space first, or buy a same-day day pass online and bring your laptop.",
         ],
       },
       relatedServices: [
@@ -331,10 +331,10 @@ export const cityServiceData: Record<string, CityServiceData> = {
     serviceId: "day-pass",
     h1: "Day Pass at Muze Office Las Vegas",
     heroSubtitle:
-      "A Muze Office Day Pass is $25 and gives same-day access to the Las Vegas coworking floor at 6860 Bermuda Rd, Suite 200, until midnight. Buy and activate it online, bring your laptop, and get gigabit WiFi, free coffee and water, phone booths, printing, and free parking, 10 minutes from Harry Reid International Airport.",
+      "Our Las Vegas workspace is open 24/7. A $25 Muze Office Day Pass gets you a quiet coworking desk at 6860 Bermuda Rd, Suite 200, for 8 hours from check-in; buy it online, even the same day. Bring your laptop: gigabit WiFi, free coffee and water, phone booths, printing, and free parking are included. We're 10 minutes from Harry Reid International Airport.",
     metaTitle: "Las Vegas Day Pass — $25, Open 24/7",
     metaDescription:
-      "Las Vegas coworking day pass for $25. Open 24/7; buy and activate online the same day and work until midnight. Gigabit WiFi and Herman Miller furniture.",
+      "Las Vegas coworking day pass for $25. Open 24/7; buy online, even the same day. Lasts 8 hours from check-in. Gigabit WiFi and Herman Miller furniture.",
     heroImage: "/images/locations/las-vegas/coworking-floor.webp",
     heroImageAlt:
       "Coworking floor available to Las Vegas day pass visitors, with shared desks and private work booths",
@@ -348,7 +348,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
       "Anyone whose coffee shop just asked them to buy another drink",
     ],
     locationCallout:
-      "Open 24/7 at 6860 Bermuda Rd, Suite 200, Las Vegas, NV 89119 — 10 minutes from Harry Reid International Airport, off I-215, with free parking on-site. Buy and activate your Day Pass online the same day; it stays valid until midnight.",
+      "Open 24/7 at 6860 Bermuda Rd, Suite 200, Las Vegas, NV 89119 — 10 minutes from Harry Reid International Airport, off I-215, with free parking on-site. Buy your Day Pass online, even the same day; it lasts 8 hours from check-in.",
     longFormBody: {
       bestFor: [
         {
@@ -356,8 +356,8 @@ export const cityServiceData: Record<string, CityServiceData> = {
           scenario:
             "You're in Las Vegas for 24 to 48 hours — one client meeting, one deliverable, one stretch of heads-down time — and you need a real desk for the afternoon without signing up for anything, paying a setup fee, or explaining yourself at a coffee shop counter.",
           fit: [
-            "$25 flat for the day — quiet coworking, gigabit fiber WiFi, bottled water, coffee, parking, and phone booths",
-            "No membership or setup fee — buy and activate online the same day, then work until midnight",
+            "$25 flat — quiet coworking, gigabit fiber WiFi, bottled water, coffee, parking, and phone booths",
+            "No membership or setup fee — buy online, even the same day; it lasts 8 hours from check-in",
             "Ergonomic Herman Miller chair and height-adjustable desk; bring your laptop because monitors are not provided",
             "Phone booths for private calls without airport PA announcements in the background",
             "Free parking so a $25 day is actually a $25 day — no $40 Strip valet on top",
@@ -379,7 +379,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
           scenario:
             "You've been working from home and you're considering a coworking membership but you don't want to sign up for anything before you've actually spent a full day in the space — desk comfort, WiFi speed, noise level, commute, everything.",
           fit: [
-            "One-day trial lets you try the quiet space, gigabit WiFi, ergonomic furniture, phone booths, coffee, parking, and the vibe",
+            "An 8-hour Day Pass lets you try the quiet space, gigabit WiFi, ergonomic furniture, phone booths, coffee, parking, and the vibe",
             "If you come back six or more days a month, the Hot Desk at $129/month costs less than day passes",
             "No upsell at the door — pay $25, work, leave, decide later",
           ],
@@ -389,7 +389,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
         heading: "Why the Day Pass at Muze Office Las Vegas",
         paragraphs: [
           "Most people who need a real workspace for a single day in Las Vegas end up at the wrong place for the wrong reason. Coffee shops on Paradise Rd and the Strip fill up by 10am and the WiFi collapses the moment you try to screen-share. Hotel lobbies are crowded, noisy, and mostly out of seats with outlets. Airport lounges at LAS charge $50-65 for a crowded counter that isn't a desk. Hotel business centers run $15-30 for a windowless room with a decade-old desktop. The $25 Day Pass at Muze Office replaces all of those with a quiet workspace, an ergonomic Herman Miller chair and height-adjustable desk, gigabit fiber WiFi, bottled water, coffee, free parking, and phone booths when you need a private call. Bring your laptop; monitors are not provided.",
-          "Muze Office Las Vegas is open 24 hours a day, seven days a week. Buy and activate your Day Pass online — even the same day — and use the workspace until midnight. Booking takes only a few minutes, and your pass is ready without a membership or setup fee. Day pass holders get the same quiet coworking area, gigabit WiFi, bottled water, coffee, ergonomic furniture, phone booths, printing, and cafe access as monthly members. Meeting rooms are separate hourly bookings.",
+          "Muze Office Las Vegas is open 24 hours a day, seven days a week. Buy your Day Pass online, even the same day; it lasts 8 hours from check-in. Booking takes only a few minutes, and your pass is ready without a membership or setup fee. Day pass holders get the same quiet coworking area, gigabit WiFi, bottled water, coffee, ergonomic furniture, phone booths, printing, and cafe access as monthly members. Meeting rooms are separate hourly bookings.",
           "The location is the part that makes the Day Pass practical for out-of-town visitors. 6860 Bermuda Rd, Suite 200 sits in the 89119 business corridor off I-215, 10 minutes from Harry Reid International Airport and well away from Strip tourist traffic. That means you can fly into LAS in the morning, rent a car, spend the middle of the day working, make a client meeting, and be back at the terminal before your return flight — all with free parking, no Strip traffic, and a clean place to take the calls that matter.",
         ],
       },
@@ -397,14 +397,14 @@ export const cityServiceData: Record<string, CityServiceData> = {
         heading: "Day Pass vs. a monthly Hot Desk or Dedicated Desk",
         paragraphs: [
           "If you're in town for a single day or a small handful of days a month, the Day Pass at $25/day is the right product. It's booked online in minutes, it's low-commitment, and it covers every core amenity you'd use on a short visit. A single Day Pass costs roughly the same as a day of cafe-hopping ($15-25 in drinks) but replaces the noise, the unreliable WiFi, and the implied buy-another-drink pressure with a real workspace.",
-          "If you need the space six or more days per month, the Hot Desk at $129/month is the natural upgrade: six $25 Day Passes cost $150. Hot Desk members also get ongoing any-desk 24/7 mobile access, monthly meeting room credits, mail handling, and community events. A Day Pass ends at midnight on its activation day; Hot Desk access continues throughout the month. For your own reserved desk and personal storage, Dedicated Desk at $229/month is the next step.",
+          "If you need the space six or more days per month, the Hot Desk at $129/month is the natural upgrade: six $25 Day Passes cost $150. Hot Desk members also get ongoing any-desk 24/7 mobile access, monthly meeting room credits, mail handling, and community events. A Day Pass lasts 8 hours from check-in; Hot Desk access continues throughout the month. For your own reserved desk and personal storage, Dedicated Desk at $229/month is the next step.",
           "The three products are genuinely differentiated, not marketing rebrandings of the same thing. Pick the one whose commitment level matches how you actually plan to use the space. Start with a Day Pass if you're not sure — we'd rather you try us for a day and upgrade on your own timeline than sign up for something you don't end up using.",
         ],
       },
       howToGetStarted: {
         heading: "How to use a Day Pass at Muze Office Las Vegas",
         paragraphs: [
-          "Buy and activate your Day Pass online — even the same day — for 6860 Bermuda Rd, Suite 200. The Las Vegas space is open 24/7, and your pass remains active until midnight on the day you activate it. The process takes only a few minutes. Booking ahead still makes sense during major convention weeks (CES, SEMA, NAB, MAGIC, etc.) so your plans are settled before you arrive.",
+          "Buy your Day Pass online — even the same day — for 6860 Bermuda Rd, Suite 200. The Las Vegas space is open 24/7, and your pass lasts 8 hours from check-in. The process takes only a few minutes. Booking ahead still makes sense during major convention weeks (CES, SEMA, NAB, MAGIC, etc.) so your plans are settled before you arrive.",
           "The Day Pass covers a quiet coworking area, gigabit fiber WiFi, free bottled water and coffee, an ergonomic Herman Miller chair, a Herman Miller height-adjustable desk, free parking, phone-booth access, printing, and the on-site Muze Cafe. Bring your laptop because monitors are not provided. Meeting rooms are a separate booking from $39 to $99 per hour.",
           "If you come back six or more days a month, compare Hot Desk and Dedicated Desk. See /las-vegas-hot-desk for any-desk 24/7 mobile access, or /las-vegas-dedicated-desk for a reserved desk and personal storage.",
         ],
@@ -482,7 +482,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
       whyChoose: {
         heading: "Why choose a Hot Desk in Las Vegas at Muze Office",
         paragraphs: [
-          "At $129/month, Hot Desk gives you any available desk in the shared coworking area, 24/7 mobile access, meeting room credits, mail handling, and community events. You can also use the phone booths and printing, enjoy coffee, and park on-site for free. Dedicated Desk adds a reserved seat and personal storage; a Day Pass covers one activation day.",
+          "At $129/month, Hot Desk gives you any available desk in the shared coworking area, 24/7 mobile access, meeting room credits, mail handling, and community events. You can also use the phone booths and printing, enjoy coffee, and park on-site for free. Dedicated Desk adds a reserved seat and personal storage; a Day Pass lasts 8 hours from check-in.",
           "Hot Desk members sit wherever's open in the shared coworking area each day. If you want to leave a monitor and keyboard at the same spot between visits, Dedicated Desk ($229) gives you a reserved seat and personal storage. Both tiers include 24/7 mobile access, so desk setup is the deciding factor.",
           "Hot Desk members can pick up eligible correspondence while the front desk is staffed (Mon–Fri 10am–7pm). Members who also need a professional business address, package receiving, or mail forwarding can explore the separate Virtual Office plans.",
         ],
@@ -490,7 +490,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
       comparison: {
         heading: "Hot Desk vs. Day Pass and Dedicated Desk",
         paragraphs: [
-          "Against the Day Pass, Hot Desk wins on price starting with the sixth visit in a month: five $25 passes cost $125, while six cost $150. A Hot Desk is $129/month and provides continuing 24/7 mobile access, meeting room credits, and mail handling. A Day Pass expires at midnight on its activation day and remains a good fit for occasional visits.",
+          "Against the Day Pass, Hot Desk wins on price starting with the sixth visit in a month: five $25 passes cost $125, while six cost $150. A Hot Desk is $129/month and provides continuing 24/7 mobile access, meeting room credits, and mail handling. A Day Pass lasts 8 hours from check-in and remains a good fit for occasional visits.",
           "Against Dedicated Desk, the difference is the reserved setup: both tiers include 24/7 mobile entry, while Dedicated Desk adds a desk you can leave a monitor on and personal storage. For remote workers who are fine with any open desk, Hot Desk is $129/month. Members who want to leave a dual-monitor rig set up between sessions can choose Dedicated Desk at $229/month.",
           "The Hot Desk tier is designed for people who are committed to being in the space most weekdays but flexible about which specific desk they sit at. If that's you — a remote worker, a solo consultant, a freelancer with a professional client roster — Hot Desk is the product that matches the commitment level without overpaying for reserved-desk infrastructure you won't use.",
         ],
@@ -592,7 +592,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
       howToGetStarted: {
         heading: "How to get started with a Dedicated Desk in Las Vegas",
         paragraphs: [
-          "Start by spending a day or two in the space — a Day Pass ($25) at /las-vegas-day-pass is the simplest way. Buy and activate it online the same day, work until midnight, look at the desks that are consistently open, and pick a spot you'd like to claim as your own. When you sign up for Dedicated Desk, we'll assign your desk (or the closest available spot) and provide personal storage.",
+          "Start by spending a day or two in the space — a Day Pass ($25) at /las-vegas-day-pass is the simplest way. Buy it online, even the same day; it lasts 8 hours from check-in. Look at the desks that are consistently open, and pick a spot you'd like to claim as your own. When you sign up for Dedicated Desk, we'll assign your desk (or the closest available spot) and provide personal storage.",
           "Month-to-month terms are the same as the rest of the coworking tiers — 30 days' notice to cancel, a one-time $25 setup fee, no personal guaranty, and no long-term lock-in. We set up your Kisi mobile access when you join so you can enter the building 24/7 via the side entrance. Your reserved desk and personal storage will be ready for you.",
           "If you no longer need a reserved desk and storage, Hot Desk at /las-vegas-hot-desk gives you any-desk access at $129/month. If you grow a team or need lockable wall privacy for confidential client conversations, see /las-vegas-private-office for team and solo office options.",
         ],
@@ -686,7 +686,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
       howToGetStarted: {
         heading: "How to pick a flexible workspace at Muze Office Las Vegas",
         paragraphs: [
-          "Start with a Day Pass ($25). It's the lowest-risk way to try the space, test the gigabit fiber WiFi on a real video call, see how the commute works from where you live, and meet the community before committing to a monthly plan. Muze Office Las Vegas is open 24/7; buy and activate a pass online the same day and work until midnight. See /las-vegas-day-pass for the details.",
+          "Start with a Day Pass ($25). It's the lowest-risk way to try the space, test the gigabit fiber WiFi on a real video call, see how the commute works from where you live, and meet the community before committing to a monthly plan. Muze Office Las Vegas is open 24/7; buy a pass online, even the same day; it lasts 8 hours from check-in. See /las-vegas-day-pass for the details.",
           "Once you've decided you'll be in the space most weekdays, Hot Desk ($129/month) at /las-vegas-hot-desk gives you any-desk 24/7 access. If you want a reserved desk and personal storage, Dedicated Desk ($229/month) at /las-vegas-dedicated-desk is the next step up. For teams of 2 to 10+ who need walls, Private Office at /las-vegas-private-office runs month-to-month with all utilities, WiFi, cleaning, and conference rooms included — tours are the fastest way to get real pricing. For founders and remote-first companies that need an address and mail service, see /las-vegas-virtual-office for Mail Holding ($39/mo), Sandstone ($69/mo), Opal ($149/mo), and Diamond ($249/mo) plans.",
           "You can move between tiers any time. Hot Desk members who want a reserved desk upgrade to Dedicated Desk. Dedicated Desk members whose teams grow move into a Private Office. Private-office tenants who scale back for a quarter can step down to a desk. Nothing about the address, the commute, the parking, or the community changes when you do — only the shape of the space.",
         ],
@@ -710,9 +710,9 @@ export const cityServiceData: Record<string, CityServiceData> = {
     h1: "Private Office Space in Las Vegas",
     heroSubtitle:
       "Muze Office rents furnished, lockable private offices month-to-month at 6860 Bermuda Rd, Suite 200, Las Vegas, NV 89119, 10 minutes from Harry Reid International Airport. Pricing is quoted by room size and availability; every office includes 24/7 access, WiFi, utilities, cleaning, conference rooms, and free parking.",
-    metaTitle: "Private Office for Rent in Las Vegas",
+    metaTitle: "Private Office Space for Rent in Las Vegas",
     metaDescription:
-      "Furnished private offices in Las Vegas, month-to-month. WiFi, utilities, meeting rooms, and free parking included. Solo offices to custom suites. Book a tour today.",
+      "Furnished, lockable private offices in Las Vegas near Harry Reid airport. Month-to-month, 24/7 access, WiFi and utilities included. Book a tour.",
     heroImage: "/images/locations/las-vegas/private-office-wide.webp",
     heroImageAlt:
       "Furnished private office at Muze Office Las Vegas with a desk, guest chairs, and wood slat accent wall",
@@ -814,10 +814,12 @@ export const cityServiceData: Record<string, CityServiceData> = {
     h1: "Meeting Rooms & Meeting Space in Las Vegas",
     heroSubtitle:
       "Muze Office rents meeting rooms by the hour at 6860 Bermuda Rd, Suite 200, Las Vegas, NV 89119, 10 minutes from Harry Reid International Airport: a huddle room for 2–4 people from $39 an hour and two conference rooms for up to 16 people at $69 an hour, with AV, video conferencing, whiteboards, free parking, and instant online booking.",
-    metaTitle: "Meeting Rooms & Meeting Space Las Vegas $39/hr",
+    metaTitle: "Meeting & Conference Room Rental Las Vegas $39/hr",
     metaDescription:
       "Book Las Vegas meeting rooms from $39/hr. Two conference rooms fit up to 16 each; the $99/hr classroom fits 50. AV, WiFi, and free parking included.",
-    heroImage: "/images/hero/meeting-room.jpg",
+    heroImage: "/images/locations/las-vegas/small-meeting-office.webp",
+    heroImageAlt:
+      "Small meeting office at Muze Office Las Vegas with a desk, guest chairs, an armchair, and a wood slat accent wall",
     useCases: [
       "Client presentations and pitches",
       "Video conferencing and Zoom calls",
@@ -894,6 +896,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
       howToGetStarted: {
         heading: "How to book a meeting room in Las Vegas",
         paragraphs: [
+          "Hourly booking and cancellation: meeting rooms are self-serve. Reserve the hour you need in the Muze Office app and pay when you book. You can cancel or reschedule up to 24 hours before your start time at no charge; cancellations within 24 hours may be subject to a fee.",
           "Pick the room that fits the meeting. The Huddle Room works for two-to-four-person syncs, one-on-ones, or client check-ins at $39/hour. Either Conference Room fits up to 16 people at $69/hour for sales pitches, board meetings, workshops, depositions, and hybrid meetings. The Classroom fits up to 50 at $99/hour for training, seminars, and larger presentations.",
           "Book by the hour, not by the day. Most meetings run 60-90 minutes; we'd rather you book exactly what you need than pad the reservation. Catering from the on-site Muze Cafe is available as an add-on — coffee service, pastries, sandwich trays, full lunch — and we can handle the setup before your attendees arrive.",
           "No membership is required to book a meeting room. Same-day bookings are usually possible outside of peak hours. If you're a virtual office member or coworking member, you already have monthly meeting room credits that can cover part or all of your booking. Book online or call us, and we'll have the room prepped before your first attendee arrives.",
@@ -1007,7 +1010,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
       "Muze Office rents event space in Las Vegas at 6860 Bermuda Rd, Suite 200, for $199 an hour, and a classroom for up to 50 people for $99 an hour, with full AV, flexible layouts, catering, and free parking, 10 minutes from Harry Reid International Airport.",
     metaTitle: "Las Vegas Event Space $199/hr | Classroom $99/hr",
     metaDescription:
-      "Rent Las Vegas event space for $199/hr or a classroom for up to 50 people for $99/hr. Full AV, flexible layouts, catering, and free parking.",
+      "Las Vegas event space is $199/hr; a classroom for up to 50 is $99/hr. Full AV, no food-and-beverage minimum, free parking, and 10% off 8+ hour bookings.",
     heroImage: "/images/locations/las-vegas/classroom-training-room.webp",
     heroImageAlt:
       "Las Vegas classroom arranged with movable tables and yellow chairs for training and workshops",
@@ -1204,7 +1207,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
         heading: "How to get to Muze Office from Harry Reid International",
         paragraphs: [
           "The drive from Harry Reid International Airport takes about 10 minutes depending on traffic. The simplest route is to take I-215 W from the airport exit and get off at the Bermuda Rd exit, then head north for less than a mile. Google Maps or Apple Maps will route you correctly if you search for 6860 Bermuda Rd, Suite 200, Las Vegas, NV 89119. Lyft and Uber rides from the airport typically run $15-25 depending on surge pricing. If you're picking up a rental car, we have free parking on-site — you can leave your luggage in the trunk and just grab your laptop bag.",
-          "Buy and activate your day pass online before you land — it takes only a few minutes and means your workspace is ready when you arrive. Muze Office Las Vegas is open 24/7, and your pass remains active until midnight on the day you activate it. If you need a specific meeting room for a scheduled call, book that online too so it's held for your arrival.",
+          "Buy your day pass online before you land — it takes only a few minutes and means your workspace is ready when you arrive. Muze Office Las Vegas is open 24/7, and your pass lasts 8 hours from check-in. If you need a specific meeting room for a scheduled call, book that online too so it's held for your arrival.",
           "Most airport travelers spend two to five hours with us — long enough to take a handful of calls, finish a deliverable, or prep for a meeting. When you're done, you're back at the terminal in ten minutes. If your trip extends beyond a single day and you end up working with us multiple times, the day passes make sense; if you start visiting Las Vegas more regularly, a Hot Desk membership at $129/month becomes the better deal.",
         ],
       },
@@ -1222,7 +1225,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
     serviceId: "convention-coworking",
     h1: "Convention Coworking in Las Vegas",
     heroSubtitle:
-      "In town for CES, SEMA, NAB, MAGIC, Black Hat, or DEF CON? Skip the hotel lobby and get a real workspace with fast WiFi, free parking, and meeting rooms.",
+      "In town for CES (January 6–9, 2027), SEMA, NAB, MAGIC, Black Hat, or DEF CON? Skip the hotel lobby and get a real workspace with fast WiFi, free parking, and meeting rooms.",
     metaTitle: "Convention Coworking Las Vegas | CES, SEMA",
     metaDescription:
       "Coworking for Las Vegas convention attendees. Day passes from $25, weekly passes available. Skip the hotel lobby — real desks, fast WiFi, free parking.",
@@ -1307,7 +1310,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
       howToGetStarted: {
         heading: "How to use Muze Office during your Las Vegas convention",
         paragraphs: [
-          "If you're in town for a single day or two, a $25 day pass is the simplest option. Buy and activate it online the same day, then use the 24/7 Las Vegas workspace until midnight with gigabit fiber WiFi and ergonomic Herman Miller furniture. If you're taking a client call during convention week, book a Huddle Room ($39/hour) in advance so you know you'll have a private, professional setting — much better than trying to find a quiet corner in a hotel lobby.",
+          "If you're in town for a single day or two, a $25 day pass is the simplest option. Buy it online, even the same day; it lasts 8 hours from check-in. The 24/7 Las Vegas workspace has gigabit fiber WiFi and ergonomic Herman Miller furniture. If you're taking a client call during convention week, book a Huddle Room ($39/hour) in advance so you know you'll have a private, professional setting — much better than trying to find a quiet corner in a hotel lobby.",
           "If you're exhibiting at a full-week show like CES, SEMA, or NAB, ask about our weekly pass. It gives you unlimited Monday-through-Friday access for significantly less than five separate day passes, and it's the right call if you expect to need a workspace every day of the convention. Dedicated coworking members get a permanent place to leave equipment and work between show days, and private office tenants can use the space as a temporary Las Vegas HQ during show weeks.",
           "The drive from most Strip hotels and from the Las Vegas Convention Center takes 10-15 minutes depending on traffic. Take I-15 S or Paradise Rd to I-215 W and get off at Bermuda Rd. Free parking is included, which matters a lot during convention week when Strip garages are charging peak pricing of $45-60 per day. Book a meeting room in advance for any client calls you need to take, and book your day pass online for general desk access.",
         ],
@@ -1585,7 +1588,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
         heading: "Why the Day Pass at Muze Office Houston",
         paragraphs: [
           "Most people who need a real workspace for a single day in Houston end up at the wrong place for the wrong reason. Coffee shops in Montrose and Rice Village fill up by late morning and the WiFi collapses the moment you try to screen-share. Hotel lobbies in the Galleria and downtown are crowded and mostly out of seats with outlets. Hotel business centers run $15-30 for a windowless room with a decade-old desktop. The $25 Day Pass at Muze Office Houston replaces all of those with a single clean option: a real desk, a real chair, fast WiFi built for video calls, unlimited coffee, free parking, and phone booths when you need a private call.",
-          "The Day Pass is booked online, even same-day. Reserve your spot, show up during business hours at 1800 Augusta Dr, show your ID at the front desk, and you're at a working desk within five minutes. Booking ahead — it takes about two minutes — means your desk is ready and the space is never oversold, which matters most during a busy week. Day pass holders get the same WiFi, the same coffee, the same phone booths, and the same cafe access as monthly members — the only thing they don't get is 24/7 access and meeting-room credits (meeting rooms are bookable by the hour separately).",
+          "The Day Pass is booked online, even same-day. Reserve your spot, show up during business hours at 1800 Augusta Dr, show your ID when you arrive, and you're at a working desk within five minutes. Booking ahead — it takes about two minutes — means your desk is ready and the space is never oversold, which matters most during a busy week. Day pass holders get the same WiFi, the same coffee, the same phone booths, and the same cafe access as monthly members — the only thing they don't get is 24/7 access and meeting-room credits (meeting rooms are bookable by the hour separately).",
           "The location makes the Day Pass practical for visitors from across the metro. 1800 Augusta Dr sits inside the 610 Loop in the Galleria / Tanglewood area, minutes from Post Oak Blvd, and it pulls comfortably from Memorial, Uptown, West University, Bellaire, River Oaks, and downtown without ever fighting 59 or 290 traffic. That means you can drive in from any direction, work for half a day, make a client meeting, and head back — with free parking, no Post Oak garage fee, and a clean place to take the calls that matter.",
         ],
       },
@@ -1600,7 +1603,7 @@ export const cityServiceData: Record<string, CityServiceData> = {
       howToGetStarted: {
         heading: "How to use a Day Pass at Muze Office Houston",
         paragraphs: [
-          "Muze Office Houston is opening soon at 1800 Augusta Dr. Join the waitlist to lock in pre-launch pricing and to get the opening-day schedule for Day Passes. When we open, Day Passes will be booked online, even same-day, and available during business hours — show your ID at the front desk, pay $25, and we'll point you to an open desk. Booking online the day before guarantees a spot during busier weeks.",
+          "Muze Office Houston is opening soon at 1800 Augusta Dr. Join the waitlist to lock in pre-launch pricing and to get the opening-day schedule for Day Passes. When we open, Day Passes will be booked online, even same-day, and available during business hours — book and pay $25 in the Muze Office app, then show your ID when you arrive and we'll point you to an open desk. Booking online the day before guarantees a spot during busier weeks.",
           "The Day Pass will cover desk access, WiFi, unlimited coffee and water, free parking, phone-booth access for private calls, printing, and the on-site Muze Cafe. Meeting rooms will be a separate hourly booking; final Houston room inventory and pricing will be announced before opening.",
           "If you come back more than one week a month, move to a Hot Desk or Dedicated Desk. See /houston-hot-desk for any-desk 24/7 mobile access, or /houston-dedicated-desk to add a reserved desk and a business address with mail.",
         ],

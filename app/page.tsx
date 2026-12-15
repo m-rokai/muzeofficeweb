@@ -38,8 +38,14 @@ import { LogoCarousel } from "@/components/marketing/logo-carousel";
 import { LocalBusinessSchema } from "@/components/seo/local-business-schema";
 import { RelatedReading } from "@/components/marketing/related-reading";
 import { services } from "@/lib/data/services";
-import { locations, getLocation } from "@/lib/data/locations";
-import { BRAND, OG_DEFAULTS } from "@/lib/utils/constants";
+import {
+  getLocationBooking,
+  getPrimaryLocation,
+  hasRealPhone,
+  locations,
+} from "@/lib/data/locations";
+import { OG_DEFAULTS } from "@/lib/utils/constants";
+import { FREE_WORKDAY_TERMS_SHORT } from "@/lib/data/free-workday";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -76,9 +82,9 @@ const coreServices = services.filter((s) =>
 
 const homepageFAQs = [
   { question: "What is Muze Office?", answer: "Muze Office operates flexible workspace in Las Vegas with coworking, virtual offices, private offices, meeting rooms, and event space." },
-  { question: "Do I need a membership to use the space?", answer: "No. A $25 Day Pass is available without a membership or commitment. Buy and activate it online the same day and work until midnight. We also offer monthly memberships for hot desks, dedicated desks, and private offices." },
+  { question: "Do I need a membership to use the space?", answer: "No. A $25 Day Pass is available without a membership or commitment. Buy it online, even the same day; it lasts 8 hours from check-in. We also offer monthly memberships for hot desks, dedicated desks, and private offices." },
   { question: "Where is Muze Office located?", answer: "Muze Office is open in Las Vegas at 6860 Bermuda Rd, Suite 200, 10 minutes from Harry Reid International Airport via I-215 W, with free parking." },
-  { question: "What are your hours?", answer: "The Las Vegas workspace is open 24/7. A Day Pass can be bought and activated online the same day and used until midnight. The front desk is staffed Monday through Friday, 10am to 7pm, and phones are answered Monday through Friday, 10am to 5pm." },
+  { question: "What are your hours?", answer: "The Las Vegas workspace is open 24/7. A Day Pass can be bought online, even the same day, and lasts 8 hours from check-in. The front desk is staffed Monday through Friday, 10am to 7pm, and phones are answered Monday through Friday, 10am to 5pm." },
   { question: "Is there parking?", answer: "Free parking is available at the Las Vegas location for members, day pass holders, meeting room guests, and event attendees." },
   { question: "Can I book a meeting room without a membership?", answer: "Yes. Las Vegas meeting rooms are available by the hour to anyone, with AV equipment, video conferencing, whiteboards, and WiFi. Huddle rooms start at $39/hr, conference rooms are $69/hr, and the classroom is $99/hr." },
   { question: "Do you offer a virtual office in Las Vegas?", answer: "Yes. A virtual office in Las Vegas at Muze Office starts at $39/month (Mail Holding) for a professional business address at 6860 Bermuda Rd, Suite 200 with USPS letter mail pickup. Sandstone ($69/mo) adds package receiving from UPS, FedEx, and Amazon. Higher tiers add mail forwarding, coworking hours, and meeting room access. Use it for contracts and filings that accept a commercial mail-receiving address; registered-agent and Google Business Profile requirements are separate. Full details and pricing at /las-vegas-virtual-office." },
@@ -87,10 +93,11 @@ const homepageFAQs = [
 ];
 
 export default function HomePage() {
-  const lasVegas = getLocation("las-vegas");
+  const lasVegas = getPrimaryLocation();
+  const tourUrl = getLocationBooking(lasVegas).tourUrl;
   return (
     <>
-      <LocalBusinessSchema locationId="las-vegas" />
+      <LocalBusinessSchema locationId={lasVegas.id} />
       {/* Hero */}
       <section className="relative flex min-h-[90vh] items-end overflow-hidden bg-[#1A1A1A] px-6 pb-20 pt-32">
         <Image
@@ -114,7 +121,7 @@ export default function HomePage() {
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a
-              href={BRAND.booking.tourUrl}
+              href={tourUrl}
               data-cta="book_tour"
               data-cta-location="homepage_hero"
               className={cn(buttonVariants({ size: "lg" }), "rounded-xl bg-[#EAA820] px-8 text-[#1A1A1A] hover:bg-[#C17A28] h-14 text-base font-semibold")}
@@ -134,6 +141,9 @@ export default function HomePage() {
           <p className="mt-4 max-w-[580px] text-base font-medium text-[#F5C45D]">
             Come tour Muze Office Las Vegas, then work in our space free for a day.
           </p>
+          <p className="mt-1 max-w-[580px] text-sm text-gray-300">
+            {FREE_WORKDAY_TERMS_SHORT}
+          </p>
           <div className="mt-10 flex flex-wrap items-center gap-3 sm:gap-6 text-base text-gray-400">
             <span>Month-to-month, no leases</span>
             <Separator orientation="vertical" className="h-4 bg-gray-600" />
@@ -147,11 +157,15 @@ export default function HomePage() {
       {/* Google Reviews */}
       <section className="w-full bg-[#FAFAF7] py-6 px-6">
         <div className="mx-auto max-w-[1200px] flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-          <GoogleReviewsBadge rating={lasVegas?.rating} reviewCount={lasVegas?.reviewCount} href={lasVegas?.externalProfiles?.gbp} />
+          <GoogleReviewsBadge rating={lasVegas.rating} reviewCount={lasVegas.reviewCount} href={lasVegas.externalProfiles?.gbp} />
           <div className="flex items-center gap-4 text-base text-[#74726D]">
             <span>Phone Mon–Fri 10am–5pm</span>
-            <span className="hidden sm:inline">•</span>
-            <a href="tel:+17023707515" className="font-semibold text-[#1A1A1A] hover:text-[#EAA820] transition-colors">(702) 370-7515</a>
+            {hasRealPhone(lasVegas) && (
+              <>
+                <span className="hidden sm:inline">•</span>
+                <a href={`tel:${lasVegas.phoneRaw}`} className="font-semibold text-[#1A1A1A] hover:text-[#EAA820] transition-colors">{lasVegas.phone}</a>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -305,7 +319,7 @@ export default function HomePage() {
               <Card className="group overflow-hidden border-[#E6E4DF] transition-all duration-300 hover:shadow-lg">
                 <div className="relative aspect-[16/9] overflow-hidden">
                   <Image
-                    src={`/images/spaces/${loc.slug === "las-vegas" ? "las-vegas" : "houston"}.jpg`}
+                    src={loc.heroImage ?? lasVegas.heroImage ?? ""}
                     alt={
                       loc.slug === "las-vegas"
                         ? "Muze Office Las Vegas exterior at 6860 Bermuda Rd, Suite 200 near Harry Reid International Airport"
@@ -360,9 +374,9 @@ export default function HomePage() {
         </FadeIn>
         <StaggerContainer className="grid gap-6 md:grid-cols-3 mt-4">
           {[
-            { name: "Day Pass", price: "$25", unit: "/day", description: "Book a single day online, even same-day — no membership, no setup, no commitment. Reserve online and bring your laptop.", features: ["Hot desk access", "High-speed WiFi", "Unlimited coffee & tea", "Free parking"], cta: "See Day Pass Details", href: "/las-vegas-day-pass", trackingName: "view_day_pass", highlighted: false },
+            { name: "Day Pass", price: "$25", unit: "/day", description: "Book online, even same-day; lasts 8 hours from check-in — no membership, no setup, no commitment. Reserve online and bring your laptop.", features: ["Hot desk access", "High-speed WiFi", "Unlimited coffee & tea", "Free parking"], cta: "See Day Pass Details", href: "/las-vegas-day-pass", trackingName: "view_day_pass", highlighted: false },
             { name: "Dedicated Desk", price: "$229", unit: "/month", description: "Your own reserved desk, personal storage, 24/7 mobile access, and meeting room credits.", features: ["24/7 access", "Reserved desk & storage", "Meeting room credits", "Community events"], cta: "See Dedicated Desk Details", href: "/las-vegas-dedicated-desk", trackingName: "view_dedicated_desk", highlighted: true },
-            { name: "Private Office", price: "Custom", unit: "", description: "Enclosed, lockable offices for 2-10 people. Fully furnished and customizable.", features: ["24/7 access", "Furnished & customizable", "All utilities included", "Conference room credits"], cta: "Book a Tour", href: BRAND.booking.tourUrl, trackingName: "book_tour", highlighted: false },
+            { name: "Private Office", price: "Custom", unit: "", description: "Enclosed, lockable offices for 2-10 people. Fully furnished and customizable.", features: ["24/7 access", "Furnished & customizable", "All utilities included", "Conference room credits"], cta: "Book a Tour", href: tourUrl, trackingName: "book_tour", highlighted: false },
           ].map((plan) => (
             <StaggerItem key={plan.name} className={plan.highlighted ? "pt-3" : ""}>
               <Card className={cn("h-full border-[#E6E4DF] transition-all duration-300 hover:shadow-lg hover:-translate-y-1 overflow-visible", plan.highlighted && "ring-2 ring-[#EAA820] relative")}>
@@ -481,7 +495,7 @@ export default function HomePage() {
             <p className="text-sm text-[#74726D]">
               Want to hear from real members?
             </p>
-            <GoogleReviewsBadge rating={lasVegas?.rating} reviewCount={lasVegas?.reviewCount} href={lasVegas?.externalProfiles?.gbp} />
+            <GoogleReviewsBadge rating={lasVegas.rating} reviewCount={lasVegas.reviewCount} href={lasVegas.externalProfiles?.gbp} />
           </div>
         </FadeIn>
       </Section>
@@ -509,9 +523,9 @@ export default function HomePage() {
       {/* Final CTA */}
       <CTASection
         heading="Ready to find your workspace?"
-        subtitle="Book a tour of our Las Vegas workspace and stay to work here free for a day. Explore coworking and private offices before choosing a plan."
+        subtitle={`Book a tour of our Las Vegas workspace and stay to work here free for a day. Explore coworking and private offices before choosing a plan. ${FREE_WORKDAY_TERMS_SHORT}`}
         primaryLabel="Book a Free Tour"
-        primaryHref={BRAND.booking.tourUrl}
+        primaryHref={tourUrl}
         ctaLocation="homepage_bottom"
       />
     </>

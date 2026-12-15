@@ -92,8 +92,8 @@ export const services: Service[] = [
         price: 25,
         priceUnit: "day",
         features: [
-          "Buy and activate the same day",
-          "Valid until midnight",
+          "Buy online, even the same day",
+          "Lasts 8 hours from check-in",
           "Quiet coworking area",
           "Gigabit fiber WiFi",
           "Free bottled water and coffee",
@@ -144,7 +144,7 @@ export const services: Service[] = [
     name: "Day Pass",
     shortName: "Day Pass",
     shortDescription:
-      "Buy and activate online the same day, then work until midnight at our 24/7 Las Vegas location. No membership or commitment.",
+      "Buy online, even the same day; it lasts 8 hours from check-in at our 24/7 Las Vegas location. No membership or commitment.",
     icon: "Coffee",
     tiers: [
       {
@@ -152,8 +152,8 @@ export const services: Service[] = [
         price: 25,
         priceUnit: "day",
         features: [
-          "Buy and activate the same day",
-          "Valid until midnight",
+          "Buy online, even the same day",
+          "Lasts 8 hours from check-in",
           "Quiet coworking area",
           "Gigabit fiber WiFi",
           "Free bottled water and coffee",

@@ -3,6 +3,7 @@ import { Phone } from "lucide-react";
 import { buttonVariants } from "@/lib/utils/button-variants";
 import { FadeIn } from "@/components/marketing/animate";
 import { cn } from "@/lib/utils";
+import { getPrimaryLocation, hasRealPhone } from "@/lib/data/locations";
 
 interface CTASectionProps {
   heading: string;
@@ -10,7 +11,9 @@ interface CTASectionProps {
   primaryLabel: string;
   primaryHref: string;
   showPhone?: boolean;
+  /** Display phone + dial string; default to the primary location's. */
   phone?: string;
+  phoneRaw?: string;
   /** Optional override for the CTA event name. Defaults are derived from primaryHref. */
   ctaName?: string;
   /** Page-level identifier so events can be attributed to the source page. */
@@ -30,11 +33,16 @@ export function CTASection({
   primaryLabel,
   primaryHref,
   showPhone = true,
-  phone = "(702) 370-7515",
+  phone,
+  phoneRaw,
   ctaName,
   ctaLocation = "cta_section",
 }: CTASectionProps) {
   const cta = ctaName ?? deriveCtaName(primaryHref);
+  const primary = getPrimaryLocation();
+  const displayPhone = phone ?? primary.phone;
+  const dialPhone = phoneRaw ?? primary.phoneRaw;
+  const canShowPhone = showPhone && (phone ? true : hasRealPhone(primary));
   return (
     <section className="w-full bg-[#1A1A1A] py-16 px-4 sm:px-6 md:py-28">
       <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-8 text-center">
@@ -59,16 +67,16 @@ export function CTASection({
             >
               {primaryLabel}
             </Link>
-            {showPhone && (
+            {canShowPhone && (
               <a
-                href="tel:+17023707515"
+                href={`tel:${dialPhone}`}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
                   "rounded-xl border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white h-14 px-8 text-base"
                 )}
               >
                 <Phone className="h-5 w-5" />
-                {phone}
+                {displayPhone}
               </a>
             )}
           </div>

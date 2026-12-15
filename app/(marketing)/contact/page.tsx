@@ -15,6 +15,10 @@ import { CTASection } from "@/components/marketing/cta-section";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ContactForm } from "@/components/forms/contact-form";
+import {
+  getContactLocationOptions,
+  getDefaultContactLocationId,
+} from "@/lib/data/contact-locations";
 import { LocalBusinessSchema } from "@/components/seo/local-business-schema";
 import { FadeIn } from "@/components/marketing/animate";
 import { BRAND, OG_DEFAULTS } from "@/lib/utils/constants";
@@ -203,7 +207,10 @@ export default function ContactPage() {
             <h2 className="mb-6 font-[family-name:var(--font-plus-jakarta)] text-2xl font-semibold">
               Send us a message
             </h2>
-            <ContactForm />
+            <ContactForm
+              locations={getContactLocationOptions()}
+              defaultLocationId={getDefaultContactLocationId()}
+            />
           </div>
           </FadeIn>
         </div>

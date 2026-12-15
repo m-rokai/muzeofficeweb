@@ -9,6 +9,13 @@ import { OrganizationSchema } from "@/components/seo/organization-schema";
 import { EngagementTracker } from "@/components/analytics/engagement-tracker";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
+import {
+  getLocationBooking,
+  getPrimaryLocation,
+  hasRealPhone,
+  locations,
+} from "@/lib/data/locations";
+import { mainNav } from "@/lib/data/navigation";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -62,6 +69,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const primary = getPrimaryLocation();
+  const primaryBooking = getLocationBooking(primary);
   return (
     <html
       lang="en"
@@ -69,10 +78,27 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col font-sans">
         <OrganizationSchema />
-        <SiteHeader />
+        <SiteHeader
+          nav={mainNav}
+          phone={hasRealPhone(primary) ? primary.phone : undefined}
+          phoneRaw={hasRealPhone(primary) ? primary.phoneRaw : undefined}
+          tourUrl={primaryBooking.tourUrl}
+          signupUrl={primaryBooking.signupUrl}
+        />
         <main className="flex-1 pb-[68px] md:pb-0">{children}</main>
         <SiteFooter />
-        <MobileCTA />
+        <MobileCTA
+          locations={locations.map(({ id, slug, status, phoneRaw, hasWaitlist, booking }) => ({
+            id,
+            slug,
+            status,
+            phoneRaw,
+            hasWaitlist,
+            booking,
+          }))}
+          defaultPhoneRaw={primary.phoneRaw}
+          defaultTourUrl={primaryBooking.tourUrl}
+        />
         <FreeWorkdayPopup />
         <EngagementTracker />
         <Analytics />

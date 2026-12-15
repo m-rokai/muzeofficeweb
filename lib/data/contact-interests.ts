@@ -29,3 +29,13 @@ export const CONTACT_DISCOVERY_SOURCES = [
 export const discoverySourceLabels: Record<string, string> = Object.fromEntries(
   CONTACT_DISCOVERY_SOURCES.map((source) => [source.value, source.label])
 );
+
+// Houston waitlist "what are you looking for?" choices. Shared by the waitlist
+// form and the server action (which whitelists the label shown in the subject).
+export const HOUSTON_WORKSPACE_OPTIONS = [
+  { value: "virtual-office", label: "Virtual office / business address" },
+  { value: "coworking", label: "Coworking or day passes" },
+  { value: "private-office", label: "Private office" },
+  { value: "meeting-event", label: "Meeting or event space" },
+  { value: "not-sure", label: "Not sure yet" },
+] as const;

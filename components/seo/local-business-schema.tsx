@@ -1,9 +1,24 @@
 import { getLocation } from "@/lib/data/locations";
+import { services } from "@/lib/data/services";
 import { BRAND } from "@/lib/utils/constants";
 import { JsonLd } from "@/components/seo/json-ld";
 
 interface LocalBusinessSchemaProps {
   locationId: string;
+}
+
+// Derived from lib/data/services.ts so the range never drifts from real prices:
+// lowest listed price (any unit) to highest monthly price.
+function derivePriceRange(serviceIds: string[]): string | undefined {
+  const tiers = services
+    .filter((s) => serviceIds.includes(s.id))
+    .flatMap((s) => s.tiers)
+    .filter((t) => t.price !== null);
+  if (!tiers.length) return undefined;
+  const low = Math.min(...tiers.map((t) => t.price as number));
+  const monthly = tiers.filter((t) => t.priceUnit === "month").map((t) => t.price as number);
+  if (!monthly.length) return undefined;
+  return `$${low}\u2013$${Math.max(...monthly)}`;
 }
 
 export function LocalBusinessSchema({
@@ -48,7 +63,7 @@ export function LocalBusinessSchema({
     "@id": `${locationUrl}#localbusiness`,
     name: location.nickname,
     description: `Flexible coworking, virtual offices, private offices, meeting rooms, and event space in ${address.city}, ${address.state}.${landmarkPhrase}${localCue} Free parking, high-speed WiFi, on-site cafe, and month-to-month memberships with no long-term leases.`,
-    image: `${BRAND.url}/images/spaces/${location.slug}.jpg`,
+    image: `${BRAND.url}${location.heroImage ?? `/images/spaces/${location.slug}.jpg`}`,
     url: locationUrl,
     telephone: location.phoneRaw !== "TBD" ? location.phoneRaw : undefined,
     email: location.email,
@@ -71,7 +86,7 @@ export function LocalBusinessSchema({
       longitude: geo.lng,
     },
     areaServed: location.areaServed.map((area) => ({
-      "@type": "City",
+      "@type": /county/i.test(area) ? "AdministrativeArea" : "City",
       name: area,
     })),
     openingHours: openingHours.length > 0 ? openingHours : undefined,
@@ -99,7 +114,7 @@ export function LocalBusinessSchema({
           closes: hours.is24Hours ? "23:59" : hours.weekdays?.close,
         }
       : undefined,
-    priceRange: "$25-$899",
+    priceRange: derivePriceRange(location.services),
     // NO aggregateRating here, by design. This LocalBusiness is describing
     // itself, so a self-hosted rating is "self-serving"
     // and ineligible for review-snippet stars under Google policy — it only
@@ -128,7 +143,7 @@ export function LocalBusinessSchema({
             "@type": "Service",
             name: "Day Pass",
             description:
-              "Same-day coworking access until midnight with gigabit fiber WiFi, Herman Miller desks and chairs, coffee, bottled water, and free parking.",
+              "Same-day coworking access that lasts 8 hours from check-in, with gigabit fiber WiFi, Herman Miller desks and chairs, coffee, bottled water, and free parking.",
           },
         },
         {

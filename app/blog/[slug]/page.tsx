@@ -59,6 +59,9 @@ export async function generateMetadata({
       type: "article",
       url: `/blog/${slug}`,
       publishedTime: post.date,
+      ...((post.dateModified || post.date) && {
+        modifiedTime: post.dateModified || post.date,
+      }),
       authors: [post.author],
       ...(post.image ? { images: [post.image] } : {}),
     },
@@ -106,7 +109,16 @@ export default async function BlogPostPage({
 
   const canonicalUrl = `${BRAND.url}/blog/${post.slug}`;
   const authorPerson = getPersonByName(post.author);
-  const authorNode: Record<string, unknown> = authorPerson
+  const authorNode: Record<string, unknown> = /^muze office team$/i.test(
+    post.author.trim()
+  )
+    ? {
+        "@type": "Organization",
+        "@id": `${BRAND.url}/#organization`,
+        name: BRAND.name,
+        url: BRAND.url,
+      }
+    : authorPerson
     ? {
         "@type": "Person",
         "@id": authorPerson.schemaId,

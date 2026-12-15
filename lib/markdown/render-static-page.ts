@@ -3,6 +3,7 @@ import { locations } from "@/lib/data/locations";
 import { services } from "@/lib/data/services";
 import { getAllPosts } from "@/lib/blog";
 import { ZACHARY_DEVON_DUONG } from "@/lib/data/people";
+import { FREE_WORKDAY_TERMS_LONG } from "@/lib/data/free-workday";
 
 type StaticPageRenderer = () => string;
 
@@ -141,7 +142,7 @@ function renderBookATour(): string {
     "",
     `**Canonical URL:** ${BRAND.url}/book-a-tour`,
     "",
-    "Schedule a 20–30 minute walkthrough of the Las Vegas coworking floor, private offices, meeting rooms, and on-site cafe. After your tour, work in our coworking space free for a day. Houston is not open for tours yet; join early access for launch updates.",
+    "Schedule a 20–30 minute walkthrough of the Las Vegas coworking floor, private offices, meeting rooms, and on-site cafe. After your tour, work in our coworking space free for a day. " + FREE_WORKDAY_TERMS_LONG + " Houston is not open for tours yet; join early access for launch updates.",
     "",
     "## Las Vegas",
     "",

@@ -18,7 +18,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { services } from "@/lib/data/services";
 import { getFAQsForPage } from "@/lib/data/faqs";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/marketing/animate";
-import { BRAND, OG_DEFAULTS } from "@/lib/utils/constants";
+import { OG_DEFAULTS } from "@/lib/utils/constants";
+import { FREE_WORKDAY_TERMS_SHORT } from "@/lib/data/free-workday";
+import { getLocationBooking, getPrimaryLocation } from "@/lib/data/locations";
 
 export const metadata: Metadata = {
   title: "Las Vegas Workspace Memberships from $39/mo",
@@ -87,7 +89,7 @@ export default function WorkspaceMembershipsPage() {
               work style.
             </p>
             <p className="mt-4 text-base font-medium text-[#8A6000]">
-              Thinking about a desk or office? Tour our Las Vegas space and work here free for a day.
+              Thinking about a desk or office? Tour our Las Vegas space and work here free for a day. {FREE_WORKDAY_TERMS_SHORT}
             </p>
           </div>
         </FadeIn>
@@ -128,7 +130,7 @@ export default function WorkspaceMembershipsPage() {
                   </p>
                 )}
                 <Link
-                  href={`/las-vegas-${service.id}`}
+                  href={`/${getPrimaryLocation().slug}-${service.id}`}
                   className={cn(
                     buttonVariants({ variant: "outline", size: "sm" }),
                     "mt-auto w-fit rounded-lg"
@@ -204,9 +206,9 @@ export default function WorkspaceMembershipsPage() {
       {/* CTA */}
       <CTASection
         heading="Not sure which plan is right for you?"
-        subtitle="Tour our Las Vegas space, then work here free for a day. Get a feel for the desks and community before you choose a plan."
+        subtitle={`Tour our Las Vegas space, then work here free for a day. ${FREE_WORKDAY_TERMS_SHORT} Get a feel for the desks and community before you choose a plan.`}
         primaryLabel="Book a Tour"
-        primaryHref={BRAND.booking.tourUrl}
+        primaryHref={getLocationBooking(getPrimaryLocation()).tourUrl}
         ctaLocation="workspace_memberships_bottom"
       />
     </>

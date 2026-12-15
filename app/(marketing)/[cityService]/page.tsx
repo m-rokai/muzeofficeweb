@@ -1,4 +1,4 @@
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -25,21 +25,24 @@ import { FadeIn, StaggerContainer, StaggerItem } from "@/components/marketing/an
 import { buttonVariants } from "@/lib/utils/button-variants";
 import { cn } from "@/lib/utils";
 
-import { locations } from "@/lib/data/locations";
+import { getLocationBooking, locations } from "@/lib/data/locations";
+import { assertActiveLocationsReady } from "@/lib/data/location-readiness";
 import { getCityServiceData } from "@/lib/data/city-services";
 import { getFAQsForService } from "@/lib/data/faqs";
 import { getRelatedBlogSlugsForService } from "@/lib/data/blog-links";
-import { BRAND, OG_DEFAULTS } from "@/lib/utils/constants";
+import { OG_DEFAULTS } from "@/lib/utils/constants";
 import {
   generateAllCityServiceParams,
   parseCityServiceSlug,
   getServiceForCity,
 } from "@/lib/utils/generate-city-service-slugs";
-import { isFreeWorkdayService } from "@/lib/data/free-workday";
+import { FREE_WORKDAY_TERMS_SHORT, isFreeWorkdayService } from "@/lib/data/free-workday";
 
 /* ── Static generation ─────────────────────────────────────── */
 
 export function generateStaticParams() {
+  // Fails the build if an active location is missing launch-critical data.
+  assertActiveLocationsReady();
   return generateAllCityServiceParams();
 }
 
@@ -144,8 +147,15 @@ export default async function CityServicePage({ params }: PageProps) {
   const faqs = getFAQsForService(ctx.serviceId, ctx.locationId);
   const isComingSoon = location.status === "coming-soon";
   if (isComingSoon) {
-    permanentRedirect(`/locations/${location.slug}#waitlist`);
+    // Temporary (307) on purpose: these URLs become real indexable pages when
+    // the location opens, and browsers cache 308s indefinitely.
+    redirect(
+      location.hasWaitlist
+        ? `/locations/${location.slug}#waitlist`
+        : `/locations/${location.slug}`,
+    );
   }
+  const booking = getLocationBooking(location);
   const hasOnlineBooking =
     !isComingSoon &&
     location.slug === "las-vegas" &&
@@ -165,7 +175,7 @@ export default async function CityServicePage({ params }: PageProps) {
     "event-space": "event-space",
   };
   const contactHref = isComingSoon
-    ? "/locations/houston#waitlist"
+    ? `/locations/${location.slug}${location.hasWaitlist ? "#waitlist" : ""}`
     : `/contact?interest=${CONTACT_INTEREST_BY_SERVICE[service.id] ?? "coworking"}`;
   // Coming-soon services consolidate into the substantive Houston launch hub
   // rather than fragmenting demand across noindexed service pages.
@@ -177,7 +187,7 @@ export default async function CityServicePage({ params }: PageProps) {
         ? contactHref
         : isEventSpace
           ? contactHref
-          : BRAND.booking.tourUrl;
+          : booking.tourUrl;
   const primaryCtaLabel = isComingSoon
     ? "Join Waitlist"
     : hasOnlineBooking
@@ -271,7 +281,7 @@ export default async function CityServicePage({ params }: PageProps) {
                     Need a desk today?
                   </span>
                   <span className="block font-semibold text-white">
-                    Activate today and work until midnight
+                    Buy today; lasts 8 hours from check-in
                   </span>
                 </div>
               </div>
@@ -291,7 +301,7 @@ export default async function CityServicePage({ params }: PageProps) {
             </Link>
             {!isComingSoon && isVirtualOffice && (
               <a
-                href={BRAND.booking.signupUrl}
+                href={booking.signupUrl}
                 data-cta="signup_online"
                 data-cta-location={`city_service_${cityService}_hero`}
                 className={cn(
@@ -392,7 +402,7 @@ export default async function CityServicePage({ params }: PageProps) {
                     : hasOnlineBooking
                     ? "#book-online"
                     : !isComingSoon && tier.price !== null
-                      ? BRAND.booking.signupUrl
+                      ? booking.signupUrl
                       : contactHref
                 }
                 trackingName={
@@ -498,7 +508,7 @@ export default async function CityServicePage({ params }: PageProps) {
                 </h2>
                 <p className="max-w-[640px] text-lg text-[#74726D]">
                   {isDayPass
-                    ? "Buy and activate your $25 pass online in minutes, even same-day. Work in our quiet coworking area until midnight with gigabit fiber WiFi, bottled water, coffee, ergonomic Herman Miller furniture, and free parking."
+                    ? "Buy your $25 pass online in minutes, even same-day. It lasts 8 hours from check-in and includes a quiet coworking area, gigabit fiber WiFi, bottled water, coffee, ergonomic Herman Miller furniture, and free parking."
                     : "Choose your room, time, and duration below. The live Optix calendar shows current availability for Muze Office meeting rooms in Las Vegas."}
                 </p>
               </div>
@@ -682,7 +692,7 @@ export default async function CityServicePage({ params }: PageProps) {
                 {!isComingSoon && (
                   <div className="mt-8 flex flex-wrap items-center gap-4">
                     <Link
-                      href={isEventSpace ? contactHref : BRAND.booking.signupUrl}
+                      href={isEventSpace ? contactHref : booking.signupUrl}
                       data-cta={isEventSpace ? "event_space_inquiry" : "signup_online"}
                       data-cta-location={`city_service_${cityService}_details`}
                       className={cn(
@@ -779,7 +789,7 @@ export default async function CityServicePage({ params }: PageProps) {
           isComingSoon
             ? `Muze Office ${location.name} is coming soon. Join early access for confirmed opening, availability, and pricing updates.`
             : isDayPass
-              ? `Buy and activate online today, then work until midnight — gigabit fiber WiFi, bottled water, coffee, Herman Miller furniture, and free parking included. Bring your laptop; monitors are not provided.`
+              ? `Buy online today; your pass lasts 8 hours from check-in — gigabit fiber WiFi, bottled water, coffee, Herman Miller furniture, and free parking included. Bring your laptop; monitors are not provided.`
             : hasOnlineBooking
               ? `Reserve your room online now, or call us if you need catering, AV help, or a custom setup for your meeting.`
             : isVirtualOffice
@@ -787,7 +797,7 @@ export default async function CityServicePage({ params }: PageProps) {
             : isEventSpace
               ? `Tell us your preferred date, guest count, and room setup. We will confirm availability and the right space for your event.`
             : isFreeWorkdayService(service.id)
-              ? `Tour Muze Office ${location.name}, then work in our coworking space free for a day before choosing your workspace.`
+              ? `Tour Muze Office ${location.name}, then work in our coworking space free for a day before choosing your workspace. ${FREE_WORKDAY_TERMS_SHORT}`
             : `Book a tour today or call us to learn more about ${service.name.toLowerCase()} at Muze Office ${location.name}.`
         }
         primaryLabel={primaryCtaLabel}

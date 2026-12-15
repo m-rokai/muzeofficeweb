@@ -9,10 +9,10 @@ import { CTASection } from "@/components/marketing/cta-section";
 import { FAQSection } from "@/components/marketing/faq-section";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { locations } from "@/lib/data/locations";
+import { getLocationBooking, getPrimaryLocation, locations } from "@/lib/data/locations";
 import { getFAQsForPage } from "@/lib/data/faqs";
 import { FadeIn, ScaleIn } from "@/components/marketing/animate";
-import { BRAND, OG_DEFAULTS } from "@/lib/utils/constants";
+import { OG_DEFAULTS } from "@/lib/utils/constants";
 
 export const metadata: Metadata = {
   title: {
@@ -22,11 +22,6 @@ export const metadata: Metadata = {
     "Muze Office locations: Las Vegas (open) at 6860 Bermuda Rd and Houston (coming soon) in the Galleria. Free parking, month-to-month memberships. Book a tour.",
   alternates: { canonical: "/locations", types: { "text/markdown": "/locations.md" } },
   openGraph: { ...OG_DEFAULTS, type: "website", url: "/locations" },
-};
-
-const locationImages: Record<string, string> = {
-  "las-vegas": "/images/spaces/las-vegas.jpg",
-  houston: "/images/spaces/houston.jpg",
 };
 
 const locationServices: Record<string, string[]> = {
@@ -78,7 +73,7 @@ export default function LocationsPage() {
             >
               <div className="relative aspect-[16/9] w-full">
                 <Image
-                  src={locationImages[loc.slug] ?? "/images/spaces/las-vegas.jpg"}
+                  src={loc.heroImage ?? getPrimaryLocation().heroImage ?? ""}
                   alt={
                     loc.slug === "las-vegas"
                       ? `Muze Office ${loc.name} coworking and private office building at 6860 Bermuda Rd, Suite 200, 10 minutes from Harry Reid International Airport`
@@ -177,7 +172,7 @@ export default function LocationsPage() {
         heading="Ready to see the space?"
         subtitle="Book a tour of our Las Vegas location. Free parking, 10 minutes from the airport."
         primaryLabel="Book a Tour"
-        primaryHref={BRAND.booking.tourUrl}
+        primaryHref={getLocationBooking(getPrimaryLocation()).tourUrl}
         ctaLocation="locations_index_bottom"
       />
     </>

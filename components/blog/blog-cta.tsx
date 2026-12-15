@@ -2,8 +2,7 @@ import Link from "next/link";
 import { Star } from "lucide-react";
 import { buttonVariants } from "@/lib/utils/button-variants";
 import { cn } from "@/lib/utils";
-import { BRAND } from "@/lib/utils/constants";
-import { getLocation } from "@/lib/data/locations";
+import { getLocationBooking, getPrimaryLocation } from "@/lib/data/locations";
 import {
   classifyBlogTopic,
   isHoustonBlog,
@@ -22,7 +21,7 @@ import {
  * waitlist (the only Houston monetization until it opens).
  */
 
-type CtaLink = { label: string; href: string };
+type CtaLink = { label: string; href: string; event?: string };
 
 interface BlogCtaConfig {
   heading: string;
@@ -31,9 +30,17 @@ interface BlogCtaConfig {
   secondary?: CtaLink;
 }
 
-const TOUR_URL = BRAND.booking.tourUrl;
+const TOUR_URL = getLocationBooking(getPrimaryLocation()).tourUrl;
 
-type CtaTopic = "vo" | "event" | "meeting" | "private" | "coworking" | "general";
+type CtaTopic =
+  | "vo"
+  | "event"
+  | "meeting"
+  | "convention"
+  | "convention-meeting"
+  | "private"
+  | "coworking"
+  | "general";
 
 const TOPIC_CTAS: Record<CtaTopic, BlogCtaConfig> = {
   vo: {
@@ -68,6 +75,30 @@ const TOPIC_CTAS: Record<CtaTopic, BlogCtaConfig> = {
       event: "blog_cta_meeting_rooms",
     },
     secondary: { label: "Check availability", href: "/contact?interest=meeting-rooms" },
+  },
+  // Convention-week readers need a desk or a room fast, not a membership.
+  // Day passes and meeting rooms are bought and activated in the Muze Office app.
+  convention: {
+    heading: "A desk for convention week, off the Strip",
+    subtitle:
+      "A $25 Day Pass gets you same-day coworking access, bought and activated in the Muze Office app. Need a room for a call or client? Meeting rooms start at $39/hr.",
+    primary: {
+      label: "Get a $25 Day Pass",
+      href: "/las-vegas-day-pass",
+      event: "blog_cta_convention_day_pass",
+    },
+    secondary: { label: "See meeting rooms from $39/hr", href: "/las-vegas-meeting-rooms" },
+  },
+  "convention-meeting": {
+    heading: "A private room for your convention meetings",
+    subtitle:
+      "Meeting rooms from $39/hr, booked in the Muze Office app, with video conferencing and free parking. Just need a desk between meetings? A $25 Day Pass covers it.",
+    primary: {
+      label: "See meeting rooms from $39/hr",
+      href: "/las-vegas-meeting-rooms",
+      event: "blog_cta_convention_meeting_rooms",
+    },
+    secondary: { label: "Get a $25 Day Pass", href: "/las-vegas-day-pass" },
   },
   private: {
     heading: "Get a private office in Las Vegas",
@@ -122,7 +153,7 @@ const CTA_TOPIC_BY_BLOG_TOPIC: Record<BlogTopic, CtaTopic> = {
   "day-pass": "coworking",
   "private-office": "private",
   "event-space": "event",
-  conventions: "coworking",
+  conventions: "convention",
   general: "general",
 };
 
@@ -136,6 +167,9 @@ export function getBlogCtaConfig(categories: string[], slug = ""): BlogCtaConfig
   if (isHoustonBlog(slug, categories)) return HOUSTON_CTA;
 
   const topic = classifyBlogTopic(slug, categories);
+  if (topic === "conventions" && slug === "client-meetings-during-las-vegas-convention") {
+    return TOPIC_CTAS["convention-meeting"];
+  }
   return TOPIC_CTAS[CTA_TOPIC_BY_BLOG_TOPIC[topic]];
 }
 
@@ -179,8 +213,8 @@ function CtaButton({
 
 export function BlogCta({ categories, slug }: { categories: string[]; slug: string }) {
   const config = getBlogCtaConfig(categories, slug);
-  const lv = getLocation("las-vegas");
-  const showRating = Boolean(lv?.rating && lv?.reviewCount);
+  const lv = getPrimaryLocation();
+  const showRating = Boolean(lv.rating && lv.reviewCount);
 
   return (
     <aside className="not-prose my-14 rounded-2xl border border-[#E6E4DF] bg-[#F7F6F3] p-8 md:p-10">
@@ -195,7 +229,11 @@ export function BlogCta({ categories, slug }: { categories: string[]; slug: stri
           {config.primary.label}
         </CtaButton>
         {config.secondary && (
-          <CtaButton href={config.secondary.href} variant="secondary">
+          <CtaButton
+            href={config.secondary.href}
+            variant="secondary"
+            event={config.secondary.event}
+          >
             {config.secondary.label}
           </CtaButton>
         )}
@@ -204,8 +242,8 @@ export function BlogCta({ categories, slug }: { categories: string[]; slug: stri
         <div className="mt-6 flex items-center gap-2 text-sm text-[#74726D]">
           <Star className="h-4 w-4 fill-[#EAA820] text-[#EAA820]" aria-hidden />
           <span>
-            <strong className="font-semibold text-[#1A1A1A]">{lv!.rating}</strong> on Google
-            {" "}· {lv!.reviewCount} reviews · 6860 Bermuda Rd, Las Vegas
+            <strong className="font-semibold text-[#1A1A1A]">{lv.rating}</strong> on Google
+            {" "}· {lv.reviewCount} reviews · 6860 Bermuda Rd, Las Vegas
           </span>
         </div>
       )}

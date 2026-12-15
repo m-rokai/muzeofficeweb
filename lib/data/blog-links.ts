@@ -15,8 +15,10 @@ const relatedByService: Record<string, string[]> = {
     "day-pass-coworking-las-vegas",
     "hot-desk-vs-dedicated-desk-vs-private-office",
     "coworking-for-creators-in-las-vegas",
-    "coworking-spaces-in-las-vegas-the-best-of-both-worlds",
     "how-to-maximize-productivity-in-your-coworking-space-in-las-vegas",
+    // Kept at the END on purpose: it competes with /las-vegas-coworking for
+    // the head term, so it gets an internal link without leading the top 3.
+    "coworking-spaces-in-las-vegas-the-best-of-both-worlds",
   ],
   // The indexed LV money page renders the first 3. We deliberately lead with
   // complementary decision/hub posts — NOT `how-to-set-up-a-virtual-office-in-
@@ -46,15 +48,13 @@ const relatedByService: Record<string, string[]> = {
   // rendered top-3 here and on conference-rooms. It keeps its top-3 slot on
   // airport-coworking, where it's on-topic rather than a head-term competitor.
   "meeting-rooms": [
-    "where-to-work-during-g2e-las-vegas",
+    "where-to-work-during-ces-las-vegas",
     "modern-meeting-room-near-ces-las-vegas",
-    "podcasting-rooms-in-las-vegas",
     "what-to-look-for-in-conference-rooms-near-me-getting-the-best-in-las-vegas",
   ],
   "conference-rooms": [
     "what-to-look-for-in-conference-rooms-near-me-getting-the-best-in-las-vegas",
     "modern-meeting-room-near-ces-las-vegas",
-    "podcasting-rooms-in-las-vegas",
   ],
   "event-space": [
     "how-to-find-the-perfect-event-space-in-las-vegas",
@@ -99,12 +99,14 @@ const relatedByService: Record<string, string[]> = {
   ],
   // Seasonal rotation: the timed convention post for the NEXT upcoming major
   // show gets a rendered top-3 slot here and on meeting-rooms/event-space.
-  // Rotate during the monthly SEO session. Currently G2E (Sep 28–Oct 1,
-  // 2026); rotate to AWS re:Invent (Nov 30–Dec 4) in early October.
+  // Rotate during the monthly SEO session. Currently CES 2027 (Jan 6–9);
+  // next up: World of Concrete (Jan 19–21) / SHOT Show (Jan 19–22, 2027) — rotate to
+  // those posts once CES wraps. G2E (ended Oct 1) is demoted.
   "convention-coworking": [
-    "where-to-work-during-g2e-las-vegas",
-    "benefits-of-coworking-near-ces-las-vegas",
+    "where-to-work-during-ces-las-vegas",
     "modern-meeting-room-near-ces-las-vegas",
+    "benefits-of-coworking-near-ces-las-vegas",
+    "where-to-work-during-g2e-las-vegas",
     "where-to-work-during-sema-show-las-vegas",
     "where-to-work-during-nab-show-las-vegas",
     "where-to-work-during-magic-las-vegas",

@@ -59,3 +59,45 @@ export function captureFirstTouchAttribution(): FirstTouchAttribution {
 export function getFirstTouchAttribution(): FirstTouchAttribution {
   return captureFirstTouchAttribution();
 }
+
+const OPTIX_HOST = "muzeoffice.optixapp.com";
+const SITE_UTM_SOURCE = "muzeoffice.com";
+
+/**
+ * Adds site-attribution UTM parameters to a link that points at the Optix
+ * booking/signup domain. Safe to call repeatedly: it uses `searchParams.set`,
+ * so our own parameters are overwritten (never duplicated), any other query
+ * parameters and the #hash are preserved, and non-Optix links are untouched.
+ * A link that already carries a different, foreign `utm_source` is left alone.
+ * Parameters hold only a CTA name and page paths — no personal data.
+ */
+export function decorateOptixLink(
+  link: HTMLAnchorElement,
+  cta: string | undefined,
+  pagePath: string,
+): void {
+  const href = link.getAttribute("href");
+  if (!href || !/^https?:\/\//i.test(href)) return;
+
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return;
+  }
+  if (url.hostname !== OPTIX_HOST) return;
+
+  const existingSource = url.searchParams.get("utm_source");
+  if (existingSource && existingSource !== SITE_UTM_SOURCE) return;
+
+  url.searchParams.set("utm_source", SITE_UTM_SOURCE);
+  url.searchParams.set("utm_medium", "website");
+  url.searchParams.set("utm_campaign", cta || "site");
+  url.searchParams.set("utm_content", pagePath);
+
+  const landingPath = getFirstTouchAttribution().landingPath;
+  if (landingPath) url.searchParams.set("utm_term", landingPath);
+
+  const next = url.toString();
+  if (next !== href) link.setAttribute("href", next);
+}

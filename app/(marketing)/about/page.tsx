@@ -11,7 +11,8 @@ import { Section } from "@/components/layout/section";
 import { CTASection } from "@/components/marketing/cta-section";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/marketing/animate";
 import { PersonSchema } from "@/components/seo/person-schema";
-import { BRAND, OG_DEFAULTS } from "@/lib/utils/constants";
+import { OG_DEFAULTS } from "@/lib/utils/constants";
+import { getLocationBooking, getPrimaryLocation } from "@/lib/data/locations";
 import { ZACHARY_DEVON_DUONG } from "@/lib/data/people";
 
 export const metadata: Metadata = {
@@ -235,7 +236,7 @@ export default function AboutPage() {
         heading="See the space for yourself"
         subtitle="Book a tour of Muze Office Las Vegas. Walk through the coworking area, private offices, meeting rooms, and cafe."
         primaryLabel="Book a Tour"
-        primaryHref={BRAND.booking.tourUrl}
+        primaryHref={getLocationBooking(getPrimaryLocation()).tourUrl}
         ctaLocation="about_bottom"
       />
     </>

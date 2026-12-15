@@ -6,11 +6,21 @@ import { useState } from "react";
 import { ChevronDown, Menu, Phone } from "lucide-react";
 import { buttonVariants } from "@/lib/utils/button-variants";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { mainNav } from "@/lib/data/navigation";
-import { BRAND } from "@/lib/utils/constants";
+import type { NavItem } from "@/lib/data/navigation";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
+// Props come from app/layout.tsx (server) so no location data ships in this
+// client bundle.
+interface SiteHeaderProps {
+  nav: NavItem[];
+  /** Primary-location display phone + dial string; omit when it has no real number. */
+  phone?: string;
+  phoneRaw?: string;
+  tourUrl: string;
+  signupUrl: string;
+}
+
+export function SiteHeader({ nav: mainNav, phone, phoneRaw, tourUrl, signupUrl }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -71,15 +81,17 @@ export function SiteHeader() {
 
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 md:flex">
+          {phone && phoneRaw && (
+            <a
+              href={`tel:${phoneRaw}`}
+              className="flex items-center gap-1.5 text-sm text-[#74726D] hover:text-[#1A1A1A]"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              {phone}
+            </a>
+          )}
           <a
-            href="tel:+17023707515"
-            className="flex items-center gap-1.5 text-sm text-[#74726D] hover:text-[#1A1A1A]"
-          >
-            <Phone className="h-3.5 w-3.5" />
-            (702) 370-7515
-          </a>
-          <a
-            href={BRAND.booking.tourUrl}
+            href={tourUrl}
             data-cta="book_tour"
             data-cta-location="header_desktop"
             className={cn(buttonVariants({ size: "sm" }), "rounded-lg bg-[#1A1A1A] hover:bg-[#333]")}
@@ -87,7 +99,7 @@ export function SiteHeader() {
             Book a Tour
           </a>
           <a
-            href={BRAND.booking.signupUrl}
+            href={signupUrl}
             data-cta="signup_online"
             data-cta-location="header_desktop"
             className={cn(
@@ -142,15 +154,17 @@ export function SiteHeader() {
                 )
               )}
               <div className="mt-4 flex flex-col gap-3 border-t border-[#E6E4DF] pt-4">
+                {phone && phoneRaw && (
+                  <a
+                    href={`tel:${phoneRaw}`}
+                    className="flex items-center gap-2 text-sm text-[#74726D]"
+                  >
+                    <Phone className="h-4 w-4" />
+                    {phone}
+                  </a>
+                )}
                 <a
-                  href="tel:+17023707515"
-                  className="flex items-center gap-2 text-sm text-[#74726D]"
-                >
-                  <Phone className="h-4 w-4" />
-                  (702) 370-7515
-                </a>
-                <a
-                  href={BRAND.booking.tourUrl}
+                  href={tourUrl}
                   onClick={() => setOpen(false)}
                   data-cta="book_tour"
                   data-cta-location="header_mobile_menu"
@@ -159,7 +173,7 @@ export function SiteHeader() {
                   Book a Tour
                 </a>
                 <a
-                  href={BRAND.booking.signupUrl}
+                  href={signupUrl}
                   onClick={() => setOpen(false)}
                   data-cta="signup_online"
                   data-cta-location="header_mobile_menu"

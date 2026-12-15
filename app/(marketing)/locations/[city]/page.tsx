@@ -19,7 +19,13 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { CTASection } from "@/components/marketing/cta-section";
 import { FAQSection } from "@/components/marketing/faq-section";
 import { Badge } from "@/components/ui/badge";
-import { locations, type Location } from "@/lib/data/locations";
+import {
+  getLocationBooking,
+  getPrimaryLocation,
+  locations,
+  type Location,
+} from "@/lib/data/locations";
+import { assertActiveLocationsReady } from "@/lib/data/location-readiness";
 import { cityServiceData } from "@/lib/data/city-services";
 import { services as allServices } from "@/lib/data/services";
 import { getFAQsForPage } from "@/lib/data/faqs";
@@ -30,6 +36,7 @@ import { HoustonWaitlistForm } from "@/components/forms/houston-waitlist-form";
 import { FadeIn } from "@/components/marketing/animate";
 import { Star } from "lucide-react";
 import { BRAND, OG_DEFAULTS } from "@/lib/utils/constants";
+import { FREE_WORKDAY_TERMS_SHORT } from "@/lib/data/free-workday";
 
 const coreServiceIds = [
   "virtual-office",
@@ -84,6 +91,8 @@ const lasVegasPhotos = [
 ];
 
 export function generateStaticParams() {
+  // Fails the build if an active location is missing launch-critical data.
+  assertActiveLocationsReady();
   return locations.map((loc) => ({ city: loc.slug }));
 }
 
@@ -169,8 +178,12 @@ export default async function LocationDetailPage({
           return page ? [page] : [];
         })
       : [];
+  // Houston-specific copy (title, H1, pre-leasing text, Houston form) stays keyed
+  // to Houston; whether the page has a #waitlist section comes from data.
   const isHoustonLaunchPage = location.slug === "houston" && !isActive;
-  const imageSlug = location.slug === "las-vegas" ? "las-vegas" : "houston";
+  const hasWaitlistSection = Boolean(location.hasWaitlist) && !isActive;
+  const heroImage = location.heroImage ?? getPrimaryLocation().heroImage ?? "";
+  const booking = getLocationBooking(location);
   const faqs = getFAQsForPage(`locations/${location.slug}`);
 
   return (
@@ -186,7 +199,7 @@ export default async function LocationDetailPage({
       {/* Hero */}
       <section className="relative flex min-h-[50vh] items-end bg-[#1A1A1A] px-6 pb-16 pt-32">
         <Image
-          src={`/images/spaces/${imageSlug}.jpg`}
+          src={heroImage}
           alt={
             location.slug === "las-vegas"
               ? `Muze Office ${location.name} at ${location.address.street}, ${location.address.city}, ${location.address.state} — coworking and private office building near Harry Reid International Airport`
@@ -197,12 +210,11 @@ export default async function LocationDetailPage({
           className="object-cover"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/65 to-black/30" />
         <div className="relative z-10 mx-auto w-full max-w-[1200px]">
-          <FadeIn>
           <div className="max-w-[640px]">
             <div className="flex items-center gap-3">
-              <h1 className="font-[family-name:var(--font-plus-jakarta)] text-4xl font-semibold text-white md:text-5xl">
+              <h1 className="font-[family-name:var(--font-plus-jakarta)] text-4xl font-semibold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] md:text-5xl">
                 {isHoustonLaunchPage
                   ? "Houston Galleria Offices & Coworking, Opening Soon"
                   : `Muze Office ${location.name}`}
@@ -213,12 +225,12 @@ export default async function LocationDetailPage({
                 </Badge>
               )}
             </div>
-            <p className="mt-4 max-w-[560px] text-base leading-relaxed text-gray-300 md:text-lg">
+            <p className="mt-4 max-w-[560px] text-base leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)] md:text-lg">
               {isActive
-                ? `Open 24/7 at ${location.address.street}, ${location.address.city}, ${location.address.state} ${location.address.zip}. Tour the space and work here free for a day. Same-day Day Passes and month-to-month memberships with free parking.`
+                ? `Open 24/7 at ${location.address.street}, ${location.address.city}, ${location.address.state} ${location.address.zip}. Tour the space and work here free for a day. ${FREE_WORKDAY_TERMS_SHORT} Same-day Day Passes and month-to-month memberships with free parking.`
                 : `An independently operated Muze Office franchise location is planned at ${location.address.street} in Houston's Galleria / Tanglewood area. Join the waitlist for verified opening updates, or ask about pre-leasing an office for your team. No Houston memberships or address services are active yet.`}
             </p>
-            {isHoustonLaunchPage && (
+            {hasWaitlistSection && (
               <a
                 href="#waitlist"
                 data-cta="houston_waitlist"
@@ -232,11 +244,10 @@ export default async function LocationDetailPage({
               </a>
             )}
           </div>
-          </FadeIn>
         </div>
       </section>
 
-      {isHoustonLaunchPage && (
+      {hasWaitlistSection && (
         <Section variant="gray">
           <div
             id="waitlist"
@@ -382,7 +393,7 @@ export default async function LocationDetailPage({
 
             {isActive && (
               <a
-                href={BRAND.booking.tourUrl}
+                href={booking.tourUrl}
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "w-fit rounded-lg bg-[#1A1A1A]"
@@ -428,7 +439,9 @@ export default async function LocationDetailPage({
                         href={
                           isActive
                             ? `/${location.slug}-${service!.id}`
-                            : "#waitlist"
+                            : hasWaitlistSection
+                              ? "#waitlist"
+                              : "/contact"
                         }
                         className="group flex items-center gap-3 text-sm text-[#74726D] transition-colors hover:text-[#1A1A1A]"
                       >
@@ -659,11 +672,13 @@ export default async function LocationDetailPage({
         }
         subtitle={
           isActive
-            ? "Book a tour, meet the community, and work in our coworking space free for a day before you choose a plan."
+            ? `Book a tour, meet the community, and work in our coworking space free for a day before you choose a plan. ${FREE_WORKDAY_TERMS_SHORT}`
             : "Join the waitlist for opening updates, or ask about pre-leasing an office for your team. Availability and terms will be confirmed separately."
         }
         primaryLabel={isActive ? "Book a Tour" : "Join the waitlist / ask about pre-leasing"}
-        primaryHref={isActive ? BRAND.booking.tourUrl : "#waitlist"}
+        primaryHref={
+          isActive ? booking.tourUrl : hasWaitlistSection ? "#waitlist" : "/contact"
+        }
         showPhone={isActive}
         ctaLocation={`location_${location.slug}_bottom`}
       />

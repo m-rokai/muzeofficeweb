@@ -1,3 +1,5 @@
+import { BRAND } from "@/lib/utils/constants";
+
 export interface LocationAddress {
   street: string;
   city: string;
@@ -12,6 +14,14 @@ export interface Location {
   nickname: string;
   slug: string;
   status: "active" | "coming-soon";
+  /** True when /locations/<slug> renders a #waitlist section. */
+  hasWaitlist?: boolean;
+  /** Headquarters / default location (used for site-wide NAP, header phone, etc.). */
+  isPrimary?: true;
+  /** Optix tour + signup URLs for this location. Omit until the location can take bookings. */
+  booking?: { tourUrl: string; signupUrl: string };
+  /** Card / hero photo path under /public (e.g. /images/spaces/las-vegas.jpg). */
+  heroImage?: string;
   address: LocationAddress;
   geo: { lat: number; lng: number };
   phone: string;
@@ -51,6 +61,12 @@ export const locations: Location[] = [
     nickname: "Muze Office Paradise",
     slug: "las-vegas",
     status: "active",
+    isPrimary: true,
+    booking: {
+      tourUrl: BRAND.booking.tourUrl,
+      signupUrl: BRAND.booking.signupUrl,
+    },
+    heroImage: "/images/spaces/las-vegas.jpg",
     address: {
       street: "6860 Bermuda Rd, Suite 200",
       city: "Las Vegas",
@@ -84,14 +100,7 @@ export const locations: Location[] = [
       "Las Vegas",
       "Paradise",
       "Enterprise",
-      "Spring Valley",
-      "Henderson",
-      "Summerlin",
-      "Green Valley",
-      "Sunrise Manor",
-      "Whitney",
-      "Winchester",
-      "North Las Vegas",
+      "Clark County",
     ],
     nearbyLandmarks: [
       { name: "Harry Reid International Airport", distance: "10 min" },
@@ -132,6 +141,8 @@ export const locations: Location[] = [
     nickname: "Muze Office Houston",
     slug: "houston",
     status: "coming-soon",
+    hasWaitlist: true,
+    heroImage: "/images/spaces/houston.jpg",
     address: {
       street: "1800 Augusta Dr",
       city: "Houston",
@@ -206,6 +217,25 @@ export function getLocation(id: string): Location | undefined {
 
 export function getActiveLocations(): Location[] {
   return locations.filter((l) => l.status === "active");
+}
+
+/** The headquarters / default location (explicit `isPrimary`, not array order). */
+export function getPrimaryLocation(): Location {
+  const primary = locations.find((l) => l.isPrimary);
+  if (!primary) throw new Error("No location is marked isPrimary in lib/data/locations.ts");
+  return primary;
+}
+
+/** True when the location has a dialable phone number (not the "TBD" placeholder). */
+export function hasRealPhone(location: Pick<Location, "phoneRaw">): boolean {
+  return location.phoneRaw.startsWith("+");
+}
+
+/** The location's own booking links, or the brand-level default. */
+export function getLocationBooking(
+  location: Pick<Location, "booking">,
+): { tourUrl: string; signupUrl: string } {
+  return location.booking ?? BRAND.booking;
 }
 
 export function getAllLocations(): Location[] {

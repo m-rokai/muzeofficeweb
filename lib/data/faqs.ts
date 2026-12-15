@@ -39,12 +39,12 @@ const virtualOfficeFAQs: FAQ[] = [
   {
     question: "What's the difference between a virtual office and a PO Box?",
     answer:
-      "A PO Box gives you a box number at the post office — it can't be used for LLC registration, and it looks unprofessional on a business card. A virtual office gives you a real street address with a suite number, plus access to meeting rooms, coworking, and a receptionist. It's a professional business presence without renting a full office.",
+      "A PO Box gives you a box number at the post office. It can't serve as a registered agent or registered office street address, and whether it is accepted for other filings varies by agency. A virtual office gives you a real street address with a suite number, and the Opal and Diamond plans add coworking and meeting room hours. It's a professional business presence without renting a full office.",
   },
   {
     question: "How much does a virtual office cost in Las Vegas?",
     answer:
-      "At Muze Office, virtual office plans run $39 to $249 per month with a one-time $25 setup fee: Mail Holding ($39), Sandstone ($69, adds package receiving), Opal ($149, adds mail forwarding plus coworking and meeting room hours), and Diamond ($249, adds 20 coworking hours and a dedicated local phone line). Many Las Vegas providers charge $59–$99 a month plus a $50–$75 setup fee, so compare the all-in first-month cost, not just the sticker price.",
+      "At Muze Office, virtual office plans run $39 to $249 per month with a one-time $25 setup fee: Mail Holding ($39), Sandstone ($69, adds package receiving), Opal ($149, adds mail forwarding plus coworking and meeting room hours), and Diamond ($249, adds 20 coworking hours and a dedicated local phone line). Many Las Vegas providers charge $39–$99 a month plus a $50–$200 setup fee, so compare the all-in first-month cost, not just the sticker price.",
   },
   {
     question: "Can I use a virtual office address to open a business bank account?",
@@ -77,7 +77,7 @@ const coworkingFAQs: FAQ[] = [
   {
     question: "What are the coworking hours?",
     answer:
-      "Muze Office Las Vegas is open 24 hours a day, seven days a week. A $25 Day Pass can be bought and activated online the same day and remains valid until midnight. Monthly members have ongoing 24/7 access.",
+      "Muze Office Las Vegas is open 24 hours a day, seven days a week. A $25 Day Pass can be bought online, even the same day, and lasts 8 hours from check-in. Monthly members have ongoing 24/7 access.",
   },
   {
     question: "Is parking free?",
@@ -87,7 +87,7 @@ const coworkingFAQs: FAQ[] = [
   {
     question: "What memberships are available?",
     answer:
-      "We offer three options: Day Pass ($25/day), which you can buy and activate online the same day and use until midnight; Hot Desk ($129/mo) for ongoing any-desk 24/7 access with meeting room credits and mail handling; and Dedicated Desk ($229/mo) for a reserved desk and personal storage.",
+      "We offer three options: Day Pass ($25/day), which you can buy online, even the same day, and which lasts 8 hours from check-in; Hot Desk ($129/mo) for ongoing any-desk 24/7 access with meeting room credits and mail handling; and Dedicated Desk ($229/mo) for a reserved desk and personal storage.",
   },
   {
     question: "Can I book a meeting room as a coworking member?",
@@ -97,7 +97,7 @@ const coworkingFAQs: FAQ[] = [
   {
     question: "Do you offer day passes?",
     answer:
-      "Yes. A Day Pass is $25 and includes a quiet coworking area, gigabit fiber WiFi, free bottled water and coffee, an ergonomic Herman Miller chair, a Herman Miller height-adjustable desk, phone booths, printing, and free parking. Buy and activate it online the same day and work until midnight. Bring your laptop; monitors are not provided.",
+      "Yes. A Day Pass is $25 and includes a quiet coworking area, gigabit fiber WiFi, free bottled water and coffee, an ergonomic Herman Miller chair, a Herman Miller height-adjustable desk, phone booths, printing, and free parking. Buy it online, even the same day; it lasts 8 hours from check-in. Bring your laptop; monitors are not provided.",
   },
   {
     question: "What amenities are included?",
@@ -219,7 +219,7 @@ const airportCoworkingFAQs: FAQ[] = [
   {
     question: "What are the hours?",
     answer:
-      "Muze Office Las Vegas is open 24/7. Buy and activate a $25 Day Pass online the same day and use the space until midnight — no membership required.",
+      "Muze Office Las Vegas is open 24/7. Buy a $25 Day Pass online, even the same day; it lasts 8 hours from check-in — no membership required.",
   },
   {
     question: "Is parking free?",
@@ -229,7 +229,7 @@ const airportCoworkingFAQs: FAQ[] = [
   {
     question: "Do I need a membership?",
     answer:
-      "No. Our Day Pass ($25) gives you full access for the day — desk, WiFi, coffee, and parking. No membership, no commitment. Book online, even same-day.",
+      "No. Our Day Pass ($25) gives you full access for 8 hours from check-in — desk, WiFi, coffee, and parking. No membership, no commitment. Book online, even same-day.",
   },
   {
     question: "Can I book a meeting room?",
@@ -379,12 +379,12 @@ const dayPassFAQs: FAQ[] = [
   {
     question: "Do I need a membership or reservation to use a Day Pass?",
     answer:
-      "No membership is required. Buy and activate your $25 Day Pass online, even the same day you need it. Activation takes only a few minutes, and your pass remains valid until midnight that day.",
+      "No membership is required. Buy your $25 Day Pass online, even the same day you need it. The pass lasts 8 hours from check-in.",
   },
   {
     question: "What are the Day Pass hours?",
     answer:
-      "Muze Office Las Vegas is open 24 hours a day, seven days a week. You can buy and activate a Day Pass online the same day and use the workspace until midnight. A Day Pass expires at midnight on its activation day; monthly memberships provide ongoing 24/7 access.",
+      "Muze Office Las Vegas is open 24 hours a day, seven days a week. You can buy a Day Pass online, even the same day. A Day Pass lasts 8 hours from check-in; monthly memberships provide ongoing 24/7 access.",
   },
   {
     question: "Is parking free with a Day Pass?",
@@ -394,7 +394,7 @@ const dayPassFAQs: FAQ[] = [
   {
     question: "What's the difference between a Day Pass and a Hot Desk membership?",
     answer:
-      "A Day Pass is $25 with no commitment. Buy and activate it online the same day and use the workspace until midnight. A Hot Desk is $129/month for continuing any-desk 24/7 access, plus meeting room credits, mail handling, and community events. Six Day Passes cost $150, so Hot Desk costs less starting with the sixth visit in a month.",
+      "A Day Pass is $25 with no commitment. Buy it online, even the same day; it lasts 8 hours from check-in. A Hot Desk is $129/month for continuing any-desk 24/7 access, plus meeting room credits, mail handling, and community events. Six Day Passes cost $150, so Hot Desk costs less starting with the sixth visit in a month.",
   },
 ];
 
@@ -407,7 +407,7 @@ const hotDeskFAQs: FAQ[] = [
   {
     question: "Is a Hot Desk 24/7?",
     answer:
-      "Yes. Hot Desk members get ongoing 24/7 access just like every other monthly coworking tier. The Las Vegas workspace itself is open 24/7; a Day Pass is limited to its activation day and expires at midnight, while a Hot Desk membership continues all month. Dedicated Desk at $229/month adds a reserved desk and personal storage.",
+      "Yes. Hot Desk members get ongoing 24/7 access just like every other monthly coworking tier. The Las Vegas workspace itself is open 24/7; a Day Pass lasts 8 hours from check-in, while a Hot Desk membership continues all month. Dedicated Desk at $229/month adds a reserved desk and personal storage.",
   },
   {
     question: "Do I get my own reserved desk with a Hot Desk?",
@@ -440,7 +440,7 @@ const dedicatedDeskFAQs: FAQ[] = [
   {
     question: "How is the 24/7 access provided?",
     answer:
-      "Monthly coworking members (Hot Desk, Dedicated Desk, or Private Office) are enrolled for ongoing 24/7 entry on their first day. Day Pass users buy and activate access online for a single calendar day; the pass expires at midnight.",
+      "Monthly coworking members (Hot Desk, Dedicated Desk, or Private Office) are enrolled for ongoing 24/7 entry on their first day. Day Pass users buy access online, and the pass lasts 8 hours from check-in.",
   },
   {
     question: "What's the difference between Dedicated Desk and a Private Office?",
@@ -493,7 +493,7 @@ const houstonVirtualOfficeFAQs: FAQ[] = [
   {
     question: "What's the difference between a virtual office and a PO Box?",
     answer:
-      "A PO Box gives you a box number at the post office — it can't be used for LLC registration, and it looks unprofessional on a business card. A virtual office gives you a real street address with a suite number, plus access to meeting rooms, coworking, and a receptionist. It's a professional business presence without renting a full office.",
+      "A PO Box gives you a box number at the post office. It can't serve as a registered agent or registered office street address, and whether it is accepted for other filings varies by agency. A virtual office gives you a real street address with a suite number, and the Opal and Diamond plans add coworking and meeting room hours. It's a professional business presence without renting a full office.",
   },
   {
     question: "How close is Muze Office to Houston airports?",
@@ -575,7 +575,7 @@ const workspaceMembershipsFAQs: FAQ[] = [
   {
     question: "Can I try the space before committing to a membership?",
     answer:
-      "Yes. Book a free tour and stay to work in the coworking space free for a day; bring your laptop and let the team know you'd like to stay. If you'd rather skip the tour, a $25 Day Pass gives you same-day access to the coworking area, WiFi, coffee, and free parking.",
+      "Yes. Book a free tour and stay to work in the coworking space free for a day; bring your laptop and let the team know you'd like to stay. The free workday is a one-time offer for Nevada residents. Bring a valid Nevada ID and show it at your tour to claim it. If you'd rather skip the tour, a $25 Day Pass gives you same-day access to the coworking area, WiFi, coffee, and free parking.",
   },
 ];
 
@@ -626,7 +626,7 @@ const lasVegasLocationFAQs: FAQ[] = [
   {
     question: "What are your hours in Las Vegas?",
     answer:
-      "The Las Vegas workspace is open 24/7. A Day Pass can be bought and activated online the same day and used until midnight. The front desk is staffed Monday through Friday, 10 AM to 7 PM, and phones are answered Monday through Friday, 10 AM to 5 PM.",
+      "The Las Vegas workspace is open 24/7. A Day Pass can be bought online, even the same day, and lasts 8 hours from check-in. The front desk is staffed Monday through Friday, 10 AM to 7 PM, and phones are answered Monday through Friday, 10 AM to 5 PM.",
   },
   {
     question: "Is there free parking at the Las Vegas location?",

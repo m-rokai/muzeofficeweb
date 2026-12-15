@@ -2,9 +2,14 @@
 
 import nodemailer from "nodemailer";
 import {
+  HOUSTON_WORKSPACE_OPTIONS,
   discoverySourceLabels,
   interestLabels,
 } from "@/lib/data/contact-interests";
+import {
+  getContactLocationName,
+  normalizeContactLocation,
+} from "@/lib/data/contact-locations";
 
 interface ContactAttribution {
   landingPath?: string;
@@ -23,6 +28,10 @@ interface ContactFormData {
   phone?: string;
   company?: string;
   interest: string;
+  /** Location id (e.g. "las-vegas"). Unknown/missing values fall back to the default location. */
+  location?: string;
+  /** Optional short service label (Houston waitlist) shown in the email subject. */
+  serviceInterest?: string;
   discoverySource?: string;
   message: string;
   attribution?: ContactAttribution;
@@ -100,6 +109,14 @@ export async function submitContactForm(
   }
 
   const interestLabel = interestLabels[data.interest] ?? data.interest;
+  const locationName = getContactLocationName(
+    normalizeContactLocation(data.location)
+  );
+  // Whitelist: only the known waitlist workspace labels reach the subject.
+  const requestedService = data.serviceInterest?.trim();
+  const serviceInterest = HOUSTON_WORKSPACE_OPTIONS.find(
+    (option) => option.label === requestedService
+  )?.label.slice(0, 80);
   const discoverySource = data.discoverySource
     ? discoverySourceLabels[data.discoverySource] ?? data.discoverySource
     : "Not provided";
@@ -117,7 +134,7 @@ export async function submitContactForm(
       from: `"Muze Office" <${GMAIL_USER}>`,
       to: GMAIL_USER,
       replyTo: email,
-      subject: `${suspectedSpam ? "[Suspected spam] " : ""}New inquiry from ${name} — ${interestLabel}`,
+      subject: `${suspectedSpam ? "[Suspected spam] " : ""}New inquiry from ${name} — ${interestLabel}${serviceInterest ? ` · ${serviceInterest}` : ""} (${locationName})`,
       text: [
         `New contact form submission from muzeoffice.com`,
         ``,
@@ -125,6 +142,7 @@ export async function submitContactForm(
         `Email: ${email}`,
         `Phone: ${phone}`,
         `Company: ${company}`,
+        `Location: ${locationName}`,
         `Interested in: ${interestLabel}`,
         `How they found us: ${discoverySource}`,
         ``,

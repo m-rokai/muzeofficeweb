@@ -8,15 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { submitContactForm } from "@/lib/actions/submit-contact-form";
+import { HOUSTON_WORKSPACE_OPTIONS } from "@/lib/data/contact-interests";
 import { getFirstTouchAttribution } from "@/lib/analytics/attribution";
-
-const WORKSPACE_OPTIONS = [
-  { value: "virtual-office", label: "Virtual office / business address" },
-  { value: "coworking", label: "Coworking or day passes" },
-  { value: "private-office", label: "Private office" },
-  { value: "meeting-event", label: "Meeting or event space" },
-  { value: "not-sure", label: "Not sure yet" },
-] as const;
 
 const TIMELINE_OPTIONS = [
   { value: "as-soon-as-open", label: "As soon as Houston opens" },
@@ -52,7 +45,7 @@ export function HoustonWaitlistForm() {
     const isPrelease = formData.get("inquiryType") === "prelease";
     const teamSize = String(formData.get("teamSize") ?? "").trim();
     const workspaceLabel =
-      WORKSPACE_OPTIONS.find((option) => option.value === workspace)?.label ??
+      HOUSTON_WORKSPACE_OPTIONS.find((option) => option.value === workspace)?.label ??
       workspace;
     const timelineLabel =
       TIMELINE_OPTIONS.find((option) => option.value === timeline)?.label ??
@@ -69,6 +62,8 @@ export function HoustonWaitlistForm() {
         phone: String(formData.get("phone") ?? "").trim(),
         company: String(formData.get("company") ?? "").trim(),
         interest: isPrelease ? "houston-prelease" : "houston-waitlist",
+        location: "houston",
+        serviceInterest: workspaceLabel,
         message: [
           isPrelease
             ? "Houston Galleria pre-lease inquiry. Request for follow-up only; no reservation or lease agreement."
@@ -90,6 +85,7 @@ export function HoustonWaitlistForm() {
 
       if (result.success) {
         track("houston_waitlist_submitted", {
+          location: "houston",
           inquiry_type: isPrelease ? "prelease" : "waitlist",
           workspace,
           timeline,
@@ -244,7 +240,7 @@ export function HoustonWaitlistForm() {
           <option value="" disabled>
             Select a workspace type
           </option>
-          {WORKSPACE_OPTIONS.map((option) => (
+          {HOUSTON_WORKSPACE_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>

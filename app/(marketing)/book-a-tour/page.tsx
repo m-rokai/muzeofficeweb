@@ -13,16 +13,24 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { CTASection } from "@/components/marketing/cta-section";
 import { Card, CardContent } from "@/components/ui/card";
 import { ContactForm } from "@/components/forms/contact-form";
+import {
+  getContactLocationOptions,
+  getDefaultContactLocationId,
+} from "@/lib/data/contact-locations";
 import { GoogleReviewsBadge } from "@/components/marketing/google-reviews-badge";
 import { LocalBusinessSchema } from "@/components/seo/local-business-schema";
 import { getLocation } from "@/lib/data/locations";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/marketing/animate";
 import { BRAND, OG_DEFAULTS } from "@/lib/utils/constants";
+import {
+  FREE_WORKDAY_TERMS_LONG,
+  FREE_WORKDAY_TERM_BULLETS,
+} from "@/lib/data/free-workday";
 
 export const metadata: Metadata = {
   title: "Book a Tour & Free Workday — Las Vegas Workspace",
   description:
-    "Tour Muze Office Las Vegas at 6860 Bermuda Rd, then work in our space free for a day. See coworking desks, private offices, and meeting rooms. Book online today.",
+    "Tour Muze Office Las Vegas, then work free for a day. One-time offer for Nevada residents; bring a valid Nevada ID to your tour. Book online.",
   alternates: { canonical: "/book-a-tour", types: { "text/markdown": "/book-a-tour.md" } },
   openGraph: { ...OG_DEFAULTS, type: "website", url: "/book-a-tour" },
 };
@@ -44,7 +52,7 @@ const steps = [
     icon: <Handshake className="h-6 w-6" />,
     title: "3. Work here for a day",
     description:
-      "After your tour, work in our coworking space free for a day. Get a feel for Muze before choosing a membership.",
+      "After your tour, work in our coworking space free for a day. Nevada residents only, one time: show a valid Nevada ID at your tour. Get a feel for Muze before choosing a membership.",
   },
 ];
 
@@ -114,6 +122,15 @@ export default function BookATourPage() {
                 Call (702) 370-7515
               </a>
             </div>
+            <div className="mx-auto mt-6 max-w-[560px] rounded-xl border border-[#EAA820]/50 bg-[#FFF6DD] p-4 text-left">
+              <p className="text-sm font-semibold text-[#1A1A1A]">Free workday terms</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm font-medium text-[#1A1A1A]">
+                {FREE_WORKDAY_TERM_BULLETS.map((term) => (
+                  <li key={term}>{term}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm text-[#555550]">{FREE_WORKDAY_TERMS_LONG}</p>
+            </div>
             <p className="mt-4 text-sm text-[#74726D]">
               Bring your laptop and let our team know you&apos;d like to stay for your free workday.
             </p>
@@ -173,7 +190,11 @@ export default function BookATourPage() {
               </a>
               .
             </p>
-            <ContactForm className="mt-8" />
+            <ContactForm
+              className="mt-8"
+              locations={getContactLocationOptions()}
+              defaultLocationId={getDefaultContactLocationId()}
+            />
           </div>
           </FadeIn>
 

@@ -56,6 +56,10 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
+      // hiddenUntilFound keeps closed answers in the server HTML (SSR emits
+      // hidden="", switched to hidden="until-found" after hydration) so
+      // crawlers and in-page find can reach FAQ text while closed.
+      hiddenUntilFound
       className="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
       {...props}
     >

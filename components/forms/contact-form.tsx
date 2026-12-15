@@ -37,27 +37,54 @@ interface FormErrors {
 
 type Status = "idle" | "submitting" | "sent" | "error";
 
-export function ContactForm({ className }: { className?: string }) {
+interface ContactFormProps {
+  className?: string;
+  /** Location options, computed on the server (keeps location data out of the client bundle). */
+  locations: { value: string; label: string }[];
+  /** Id of the primary location, preselected by default. */
+  defaultLocationId: string;
+}
+
+export function ContactForm({
+  className,
+  locations,
+  defaultLocationId,
+}: ContactFormProps) {
+  const contactLocationLabels = Object.fromEntries(
+    locations.map((l) => [l.value, l.label])
+  );
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverMessage, setServerMessage] = useState("");
   const [interest, setInterest] = useState("");
+  const [location, setLocation] = useState(defaultLocationId);
   const [discoverySource, setDiscoverySource] = useState("");
   const [startedAt] = useState(() => Date.now());
   const startedTracking = useRef(false);
 
   // Prefill the interest select from ?interest=… (e.g. /contact?interest=virtual-office)
   // — read client-side so the page stays fully static.
+  const didInit = useRef(false);
   useEffect(() => {
+    // Once per mount, even if the parent passes a new `locations` array.
+    if (didInit.current) return;
+    didInit.current = true;
     track("contact_form_view", { source_path: window.location.pathname });
-    const param = new URLSearchParams(window.location.search).get("interest");
+    const params = new URLSearchParams(window.location.search);
+    const param = params.get("interest");
+    const locationParam = params.get("location");
     if (param && CONTACT_INTERESTS.some((i) => i.value === param)) {
       // Intentional: URL is only readable post-hydration, so a lazy useState
       // initializer would cause an SSR mismatch. One-time prefill on mount.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setInterest(param);
     }
-  }, []);
+    // Same prefill for ?location=<slug> (slugs equal location ids). The lint
+    // rule reports only the first setState in an effect, so no second disable.
+    if (locationParam && locations.some((l) => l.value === locationParam)) {
+      setLocation(locationParam);
+    }
+  }, [locations]);
 
   function trackStart() {
     if (startedTracking.current) return;
@@ -106,6 +133,7 @@ export function ContactForm({ className }: { className?: string }) {
       phone: ((formData.get("phone") as string) ?? "").trim(),
       company: ((formData.get("company") as string) ?? "").trim(),
       interest,
+      location,
       discoverySource,
       message: ((formData.get("message") as string) ?? "").trim(),
       attribution: getFirstTouchAttribution(),
@@ -120,6 +148,7 @@ export function ContactForm({ className }: { className?: string }) {
         const attribution = getFirstTouchAttribution();
         track("contact_form_submitted", {
           interest,
+          location,
           discovery_source: discoverySource || "not_provided",
           landing_path: attribution.landingPath,
           referrer: attribution.referrerHost,
@@ -303,6 +332,30 @@ export function ContactForm({ className }: { className?: string }) {
           disabled={isSubmitting}
           className="h-10"
         />
+      </div>
+
+      {/* Location */}
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="contact-location">
+          Location <span className="text-red-500">*</span>
+        </Label>
+        <Select
+          items={contactLocationLabels}
+          value={location}
+          onValueChange={(val) => setLocation(val || defaultLocationId)}
+          disabled={isSubmitting}
+        >
+          <SelectTrigger id="contact-location" className="h-10 w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {locations.map((opt) => (
+              <SelectItem key={opt.value} value={opt.value}>
+                {opt.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       {/* Interest */}

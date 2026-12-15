@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Mail, Phone, Clock, MapPin, Star } from "lucide-react";
 import { footerNav } from "@/lib/data/navigation";
 import { BRAND } from "@/lib/utils/constants";
-import { locations } from "@/lib/data/locations";
+import { getPrimaryLocation, hasRealPhone, locations } from "@/lib/data/locations";
 import { services as allServices } from "@/lib/data/services";
 
 const cityServiceLabel = (serviceId: string): string => {
@@ -16,7 +16,7 @@ const cityServiceLabel = (serviceId: string): string => {
 };
 
 export function SiteFooter() {
-  const lasVegas = locations.find((l) => l.id === "las-vegas");
+  const primary = getPrimaryLocation();
   const houston = locations.find((l) => l.id === "houston");
 
   return (
@@ -51,22 +51,22 @@ export function SiteFooter() {
           </div>
 
           {/* Las Vegas city-services */}
-          {lasVegas && lasVegas.status === "active" && (
+          {primary.status === "active" && (
             <div className="flex flex-col gap-4">
-              <h3 className="text-sm font-semibold">Las Vegas</h3>
+              <h3 className="text-sm font-semibold">{primary.name}</h3>
               <ul className="flex flex-col gap-2">
                 <li>
                   <Link
-                    href="/locations/las-vegas"
+                    href={`/locations/${primary.slug}`}
                     className="text-sm text-gray-400 transition-colors hover:text-white"
                   >
-                    Las Vegas Location
+                    {primary.name} Location
                   </Link>
                 </li>
-                {lasVegas.services.map((serviceId) => (
-                  <li key={`lv-${serviceId}`}>
+                {primary.services.map((serviceId) => (
+                  <li key={`${primary.id}-${serviceId}`}>
                     <Link
-                      href={`/las-vegas-${serviceId}`}
+                      href={`/${primary.slug}-${serviceId}`}
                       className="text-sm text-gray-400 transition-colors hover:text-white"
                     >
                       {cityServiceLabel(serviceId)}
@@ -100,7 +100,7 @@ export function SiteFooter() {
                     Houston Galleria &mdash; Opening Soon
                   </Link>
                 </li>
-                {houston.status !== "active" && (
+                {houston.hasWaitlist && houston.status !== "active" && (
                   <li>
                     <Link
                       href="/locations/houston#waitlist"
@@ -176,18 +176,16 @@ export function SiteFooter() {
             <div className="flex flex-col gap-4">
               <h3 className="text-sm font-semibold">Contact</h3>
               <ul className="flex flex-col gap-3">
-                {lasVegas && (
-                  <li className="flex items-start gap-2 text-sm text-gray-400">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                    <Link
-                      href="/locations/las-vegas"
-                      className="transition-colors hover:text-white"
-                    >
-                      {lasVegas.address.street}, {lasVegas.address.city},{" "}
-                      {lasVegas.address.state} {lasVegas.address.zip}
-                    </Link>
-                  </li>
-                )}
+                <li className="flex items-start gap-2 text-sm text-gray-400">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                  <Link
+                    href={`/locations/${primary.slug}`}
+                    className="transition-colors hover:text-white"
+                  >
+                    {primary.address.street}, {primary.address.city},{" "}
+                    {primary.address.state} {primary.address.zip}
+                  </Link>
+                </li>
                 <li className="flex items-center gap-2 text-sm">
                   <Mail className="h-4 w-4 text-gray-400" />
                   <a
@@ -200,15 +198,17 @@ export function SiteFooter() {
                     Preferred
                   </span>
                 </li>
-                <li>
-                  <a
-                    href="tel:+17023707515"
-                    className="flex items-center gap-2 text-sm text-white font-medium transition-colors hover:text-[#EAA820]"
-                  >
-                    <Phone className="h-4 w-4" />
-                    (702) 370-7515
-                  </a>
-                </li>
+                {hasRealPhone(primary) && (
+                  <li>
+                    <a
+                      href={`tel:${primary.phoneRaw}`}
+                      className="flex items-center gap-2 text-sm text-white font-medium transition-colors hover:text-[#EAA820]"
+                    >
+                      <Phone className="h-4 w-4" />
+                      {primary.phone}
+                    </a>
+                  </li>
+                )}
                 <li className="flex items-start gap-2 text-sm text-gray-400">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>

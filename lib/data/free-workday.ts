@@ -19,3 +19,18 @@ export const FREE_WORKDAY_PATHS = new Set<string>([
   "/locations/las-vegas",
   ...FREE_WORKDAY_SERVICE_IDS.map((id) => `/las-vegas-${id}`),
 ]);
+
+/**
+ * Owner-set terms for the free workday. Every surface that mentions the offer
+ * must use these so the wording never drifts. No other conditions exist.
+ */
+export const FREE_WORKDAY_TERMS_SHORT =
+  "One-time offer for Nevada residents. Bring a valid Nevada ID to your tour.";
+
+export const FREE_WORKDAY_TERMS_LONG =
+  "The free workday is a one-time offer for Nevada residents. Bring a valid Nevada ID and show it at your tour to claim it.";
+
+export const FREE_WORKDAY_TERM_BULLETS = [
+  "One-time offer: one free workday per person",
+  "Nevada residents only: show a valid Nevada ID at your tour",
+] as const;
